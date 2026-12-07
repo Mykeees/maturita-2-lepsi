@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaturitaOS Pro • S4E/S SPŠ ELIT Dobruška 2026/2027</title>
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: '#F8FAFC',
+            card: '#FFFFFF',
+            electric: '#2563EB',
+            emeraldBrand: '#10B981',
+            indigoBrand: '#4F46E5',
+            amberBrand: '#F59E0B',
+          },
+          boxShadow: {
+            'subtle': '0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.03)',
+            'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -2px rgba(15, 23, 42, 0.03)',
+            'elevated': '0 12px 32px -8px rgba(37, 99, 235, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Smooth View Transitions */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 3D Flashcards */
+    .perspective-1000 { perspective: 1200px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1); }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* Range Slider Styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #2563EB;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(37, 99, 235, 0.4);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Toast Notification */
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .toast-enter { animation: slideInRight 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- ==================== LEFT SIDEBAR (DESKTOP) ==================== -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white border-r border-slate-200/80 z-30">
+    <!-- Brand Header -->
+    <div class="h-16 px-5 flex items-center gap-3 border-b border-slate-100 cursor-pointer" onclick="switchTab('dashboard')">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-sm shrink-0">
+        <i data-lucide="zap" class="w-5 h-5"></i>
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <span class="font-extrabold text-slate-900 tracking-tight text-base">MaturitaOS</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100">PRO</span>
+        </div>
+        <p class="text-[11px] text-slate-500 truncate">S4E/S • SPŠ ELIT Dobruška</p>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto" id="sidebar-nav">
+      <div class="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Hlavní menu</div>
+      <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>Přehled & Grafy</span>
+      </button>
+      <button data-tab="questions" onclick="switchTab('questions')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <span class="flex items-center gap-3"><i data-lucide="book-open" class="w-4 h-4"></i><span>Otázky ATS & ELA</span></span>
+        <span class="text-[11px] font-mono bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-md">50</span>
+      </button>
+      <button data-tab="lab" onclick="switchTab('lab')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <span class="flex items-center gap-3"><i data-lucide="cpu" class="w-4 h-4"></i><span>Elektro Laboratoř</span></span>
+        <span class="text-[10px] font-bold bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded-md">LIVE</span>
+      </button>
+
+      <div class="px-3 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Trénink & Zkouška</div>
+      <button data-tab="potitko" onclick="switchTab('potitko')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="dices" class="w-4 h-4"></i>
+        <span>Losování & Potítko</span>
+      </button>
+      <button data-tab="practice" onclick="switchTab('practice')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <i data-lucide="layers" class="w-4 h-4"></i>
+        <span>Kartičky & Kvíz Aréna</span>
+      </button>
+      <button data-tab="practical" onclick="switchTab('practical')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <span class="flex items-center gap-3"><i data-lucide="wrench" class="w-4 h-4"></i><span>Praktická S4E/S</span></span>
+        <span class="text-[11px] font-mono bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-md">6</span>
+      </button>
+    </nav>
+
+    <!-- Bottom Level & Backup Card -->
+    <div class="p-3 border-t border-slate-100 space-y-2.5">
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-800">
+          <span id="sidebar-level">Level 1 • Učeň</span>
+          <span id="sidebar-xp" class="font-mono text-blue-600">0 XP</span>
+        </div>
+        <div class="mt-2 w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="sidebar-xp-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5">
+        <button onclick="exportBackup()" class="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Záloha
+        </button>
+        <label class="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer transition">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i> Obnovit
+          <input type="file" id="import-file" accept=".json" class="hidden" onchange="importBackup(event)" />
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN WRAPPER ==================== -->
+  <div class="flex-1 lg:pl-64 flex flex-col min-h-screen pb-20 lg:pb-0">
+
+    <!-- TOP BAR (SEARCH, POMODORO, STREAK) -->
+    <header class="sticky top-0 z-20 h-16 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between gap-3">
+      <!-- Mobile Brand -->
+      <div class="flex lg:hidden items-center gap-2.5" onclick="switchTab('dashboard')">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white">
+          <i data-lucide="zap" class="w-4 h-4"></i>
+        </div>
+        <span class="font-extrabold text-slate-900 text-sm">MaturitaOS Pro</span>
+      </div>
+
+      <!-- Ctrl+K Command Palette Trigger -->
+      <button onclick="openCommandPalette()" class="hidden sm:flex items-center justify-between w-72 md:w-80 px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200/90 text-xs text-slate-500 transition">
+        <span class="flex items-center gap-2">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400"></i>
+          <span>Rychlé vyhledávání otázek, vzorců...</span>
+        </span>
+        <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[10px] font-semibold text-slate-500">Ctrl K</kbd>
+      </button>
+
+      <!-- Right Controls: Pomodoro + Streak + Mobile Search -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <button onclick="openCommandPalette()" class="sm:hidden p-2 rounded-xl bg-slate-100 text-slate-600">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Floating Pomodoro Widget -->
+        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200/90 rounded-xl px-2.5 py-1.5">
+          <i data-lucide="timer" class="w-3.5 h-3.5 text-blue-600 hidden sm:block"></i>
+          <span id="pomo-time" class="font-mono text-xs sm:text-sm font-bold text-slate-800">25:00</span>
+          <button onclick="togglePomodoro()" id="pomo-btn" class="ml-1 px-2.5 py-0.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+            Start
+          </button>
+          <button onclick="resetPomodoro()" title="Reset Pomodoro" class="p-1 text-slate-400 hover:text-slate-700 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Streak Badge -->
+        <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-700 text-xs font-bold">
+          <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-500"></i>
+          <span id="header-streak">1 den</span>
+        </div>
+
+        <!-- XP Badge -->
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs font-bold">
+          <i data-lucide="award" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span id="header-xp" class="font-mono">0 XP</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN VIEWPORT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- ==================== 1. DASHBOARD & CHARTS ==================== -->
+      <section id="view-dashboard" class="view-section animate-view space-y-6">
+        <!-- Hero Banner -->
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-card flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-xs font-semibold text-blue-700">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Školní rok 2026/2027 • Obor 2641M/01 Elektrotechnika (ŠVP S)
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Maturitní kokpit • S4E/S Dobruška
+            </h1>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Všech <strong class="text-slate-900">50 ústních otázek</strong> (ATS + ELA), <strong class="text-slate-900">6 praktických úloh</strong>, živá elektro laboratoř s osciloskopem a PID regulátorem na jednom místě.
+            </p>
+          </div>
+
+          <!-- Countdown + Actions -->
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-4 bg-slate-50 border border-slate-200/80 p-4 rounded-2xl shrink-0">
+            <div class="text-center px-3 border-r border-slate-200">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Do ústní (květen 2027)</div>
+              <div id="countdown-days" class="font-mono text-2xl sm:text-3xl font-extrabold text-blue-600 mt-0.5">--</div>
+              <div class="text-[11px] font-medium text-slate-500">dnů zbývá</div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <button onclick="switchTab('potitko')" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                <i data-lucide="dices" class="w-4 h-4"></i> Ostré losování
+              </button>
+              <button onclick="switchTab('lab')" class="px-4 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold rounded-xl transition flex items-center justify-center gap-2">
+                <i data-lucide="cpu" class="w-3.5 h-3.5 text-indigo-600"></i> Elektro Laboratoř
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-subtle">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>Celková připravenost</span>
+              <span class="p-1.5 rounded-lg bg-blue-50 text-blue-600"><i data-lucide="target" class="w-4 h-4"></i></span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span id="kpi-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono">0%</span>
+              <span id="kpi-total-sub" class="text-xs text-slate-500">0/50 na 1</span>
+            </div>
+            <div class="mt-3 w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="kpi-total-bar" class="h-full bg-blue-600 rounded-full transition-all duration-700" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-subtle">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>ATS (25 otázek)</span>
+              <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-bold">AES • TPS • MPS</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span id="kpi-ats" class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono">0%</span>
+              <span id="kpi-ats-sub" class="text-xs text-slate-500">0/25 na 1</span>
+            </div>
+            <div class="mt-3 w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="kpi-ats-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-700" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-subtle">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>ELA (25 otázek)</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold">SIZ • ELT • CIT • EMD</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span id="kpi-ela" class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono">0%</span>
+              <span id="kpi-ela-sub" class="text-xs text-slate-500">0/25 na 1</span>
+            </div>
+            <div class="mt-3 w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="kpi-ela-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-700" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-subtle">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>Praktická S4E/S</span>
+              <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 text-[10px] font-bold">6 úloh</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span id="kpi-prac" class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono">0%</span>
+              <span id="kpi-prac-sub" class="text-xs text-slate-500">0/6 hotovo</span>
+            </div>
+            <div class="mt-3 w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="kpi-prac-bar" class="h-full bg-amber-500 rounded-full transition-all duration-700" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 INTERACTIVE CHART.JS CHARTS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Chart 1: Radar (8 Modules) -->
+          <div class="lg:col-span-6 bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-subtle">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="font-bold text-base text-slate-900">Radar připravenosti (8 okruhů)</h2>
+                <p class="text-xs text-slate-500">AES, TPS-Sítě, TPS-HW, MPS, SIZ, ELT, CIT, EMD</p>
+              </div>
+              <button onclick="seedDemoData()" class="text-xs font-semibold text-blue-600 hover:underline">Ukázková data</button>
+            </div>
+            <div class="relative h-64 sm:h-72">
+              <canvas id="chart-radar"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: Doughnut Overall -->
+          <div class="lg:col-span-6 bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-subtle">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="font-bold text-base text-slate-900">Celkový stav 50 otázek</h2>
+                <p class="text-xs text-slate-500">Umím na 1 vs. Učím se vs. Nezačato</p>
+              </div>
+              <button onclick="resetAllData()" class="text-xs font-semibold text-rose-500 hover:underline">Reset dat</button>
+            </div>
+            <div class="relative h-64 sm:h-72 flex items-center justify-center">
+              <canvas id="chart-doughnut"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 3: Bar by Teachers -->
+          <div class="lg:col-span-6 bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-subtle">
+            <div class="mb-3">
+              <h2 class="font-bold text-base text-slate-900">Připravenost podle zkoušejících</h2>
+              <p class="text-xs text-slate-500">Ing. Ptáček (30 ot.), Ing. Jakubec (15 ot.), Ing. Vintera (5 ot.)</p>
+            </div>
+            <div class="relative h-60">
+              <canvas id="chart-teachers"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 4: Weekly Activity Area Chart -->
+          <div class="lg:col-span-6 bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-subtle">
+            <div class="mb-3">
+              <h2 class="font-bold text-base text-slate-900">Týdenní studijní aktivita</h2>
+              <p class="text-xs text-slate-500">Získané studijní body a procvičené bloky za posledních 7 dní</p>
+            </div>
+            <div class="relative h-60">
+              <canvas id="chart-activity"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart Recommendations Panel -->
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-subtle">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <h2 class="font-bold text-base text-slate-900">Doporučeno na dnešek</h2>
+                <p class="text-xs text-slate-500">Chytrý výběr nezvládnutých nebo rozdělaných otázek pro maximální posun</p>
+              </div>
+            </div>
+            <button onclick="switchTab('questions')" class="text-xs font-bold text-blue-600 hover:text-blue-800">Zobrazit všech 50 →</button>
+          </div>
+          <div id="recommended-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. ALL 50 QUESTIONS ==================== -->
+      <section id="view-questions" class="view-section hidden animate-view space-y-5">
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-subtle space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">Databáze 50 maturitních otázek</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Rozklikni otázku pro osnovu na potítko, vzorce, tipy ke komisi a vlastní poznámky.</p>
+            </div>
+            <div class="relative w-full md:w-72">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="text" id="q-search" oninput="renderQuestions()" placeholder="Hledat (PLC, diody, IPv4, stroje)..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
+            <div class="inline-flex bg-slate-100 p-1 rounded-xl text-xs font-bold">
+              <button onclick="setQFilter('subject','ALL')" data-val="ALL" class="qf-subj px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-subtle">Vše (50)</button>
+              <button onclick="setQFilter('subject','ATS')" data-val="ATS" class="qf-subj px-3 py-1.5 rounded-lg text-slate-600">ATS (25)</button>
+              <button onclick="setQFilter('subject','ELA')" data-val="ELA" class="qf-subj px-3 py-1.5 rounded-lg text-slate-600">ELA (25)</button>
+            </div>
+
+            <select id="qf-module" onchange="setQFilter('module', this.value)" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700">
+              <option value="ALL">Všechny okruhy (8)</option>
+              <option value="AES">AES – Automatizace (Pt)</option>
+              <option value="TPS-Sítě">TPS – Sítě (Jc)</option>
+              <option value="TPS-HW">TPS – Hardware (Jc)</option>
+              <option value="MPS">MPS – PLC (Vt)</option>
+              <option value="SIZ">SIZ – Silnoproud & Stroje (Pt)</option>
+              <option value="ELT">ELT – Elektronika (Pt / Jc)</option>
+              <option value="CIT">CIT – Číslicová technika (Jc)</option>
+              <option value="EMD">EMD – Měření (Pt)</option>
+            </select>
+
+            <select id="qf-teacher" onchange="setQFilter('teacher', this.value)" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700">
+              <option value="ALL">Všichni zkoušející</option>
+              <option value="Pt">Ing. Stanislav Ptáček (Pt)</option>
+              <option value="Jc">Ing. František Jakubec (Jc)</option>
+              <option value="Vt">Ing. Jiří Vintera (Vt)</option>
+            </select>
+
+            <select id="qf-status" onchange="setQFilter('status', this.value)" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700">
+              <option value="ALL">Všechny stavy</option>
+              <option value="none">⚪ Nezačato</option>
+              <option value="learning">🟡 Učím se</option>
+              <option value="mastered">🟢 Umím na 1</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="questions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== 3. ELEKTRO & AUTOMATIZAČNÍ LABORATOŘ ==================== -->
+      <section id="view-lab" class="view-section hidden animate-view space-y-6">
+        <!-- Lab Sub-tabs -->
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-subtle flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Interaktivní Elektro & Automatizační Laboratoř</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Živé simulátory (60 FPS) a inženýrské kalkulačky přímo pro pochopení ATS a ELA.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-bold">
+            <button onclick="switchLabTool('scope')" data-lab="scope" class="lab-tab px-3 py-2 rounded-lg bg-white text-blue-600 shadow-subtle">📈 Osciloskop</button>
+            <button onclick="switchLabTool('pid')" data-lab="pid" class="lab-tab px-3 py-2 rounded-lg text-slate-600">🎛️ PID Regulátor</button>
+            <button onclick="switchLabTool('logic')" data-lab="logic" class="lab-tab px-3 py-2 rounded-lg text-slate-600">🔌 Logická hradla</button>
+            <button onclick="switchLabTool('calcs')" data-lab="calcs" class="lab-tab px-3 py-2 rounded-lg text-slate-600">🧮 Kalkulačky</button>
+          </div>
+        </div>
+
+        <!-- LAB 1: OSCILLOSCOPE & RECTIFIER SIMULATOR -->
+        <div id="lab-scope" class="lab-panel bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-card space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-bold">ELA • Otázky 14 & 24 (Usměrňovače & Osciloskop)</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-1">Simulátor Osciloskopu a Usměrňovačů</h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="setScopeWave('sine')" class="scope-wave-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white" data-wave="sine">Sinus</button>
+              <button onclick="setScopeWave('square')" class="scope-wave-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700" data-wave="square">Obdélník</button>
+              <button onclick="setScopeWave('half')" class="scope-wave-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700" data-wave="half">Jednocestný</button>
+              <button onclick="setScopeWave('full')" class="scope-wave-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700" data-wave="full">Graetz (2-cestný)</button>
+              <button onclick="setScopeWave('smoothed')" class="scope-wave-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700" data-wave="smoothed">Vyhlazený C</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Canvas Display -->
+            <div class="lg:col-span-8 bg-slate-50 border border-slate-200 rounded-2xl p-3 relative">
+              <canvas id="scope-canvas" class="w-full h-72 sm:h-80 rounded-xl bg-white border border-slate-200/80 block"></canvas>
+              <div class="mt-3 grid grid-cols-3 gap-3 text-center">
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200/80">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Špičkové U_max</div>
+                  <div id="scope-umax" class="font-mono text-base font-extrabold text-blue-600">10.0 V</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200/80">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Efektivní U_ef (RMS)</div>
+                  <div id="scope-urms" class="font-mono text-base font-extrabold text-emerald-600">7.07 V</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200/80">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Perioda T</div>
+                  <div id="scope-period" class="font-mono text-base font-extrabold text-indigo-600">20.0 ms</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="lg:col-span-4 space-y-5 bg-slate-50/70 border border-slate-200/80 rounded-2xl p-5">
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-2">
+                  <span>Frekvence f</span>
+                  <span id="scope-f-val" class="font-mono text-blue-600">50 Hz</span>
+                </div>
+                <input type="range" id="scope-f" min="10" max="200" value="50" class="w-full" oninput="updateScopeParams()">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-2">
+                  <span>Amplituda U_max</span>
+                  <span id="scope-a-val" class="font-mono text-blue-600">10.0 V</span>
+                </div>
+                <input type="range" id="scope-a" min="2" max="24" step="0.5" value="10" class="w-full" oninput="updateScopeParams()">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-2">
+                  <span>Časová základna</span>
+                  <span id="scope-t-val" class="font-mono text-blue-600">1.0×</span>
+                </div>
+                <input type="range" id="scope-t" min="0.5" max="3" step="0.1" value="1" class="w-full" oninput="updateScopeParams()">
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200/80 text-xs text-slate-600 space-y-1.5">
+                <div class="font-bold text-slate-800">💡 Poznámka k maturitě:</div>
+                <p id="scope-info">U harmonického sinusového signálu platí U_ef = U_max / √2 ≈ 0,707 · U_max.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 2: PID CONTROLLER SIMULATOR -->
+        <div id="lab-pid" class="lab-panel hidden bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-card space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-bold">ATS • Otázky 5 & 24 (Regulátory & PID)</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-1">Simulátor PID Regulátoru (Odezva na jednotkový skok)</h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="setPidPreset(1.8, 0, 0)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-indigo-50 text-slate-700">Pouze P</button>
+              <button onclick="setPidPreset(1.5, 0.9, 0)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-indigo-50 text-slate-700">PI</button>
+              <button onclick="setPidPreset(2.2, 0, 0.6)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-indigo-50 text-slate-700">PD</button>
+              <button onclick="setPidPreset(2.2, 1.1, 0.45)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Optimální PID</button>
+              <button onclick="setPidPreset(4.5, 2.8, 0.05)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-800">Kmitavý</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+              <canvas id="pid-canvas" class="w-full h-72 sm:h-80 rounded-xl bg-white border border-slate-200/80 block"></canvas>
+              <div class="mt-3 grid grid-cols-3 gap-3 text-center">
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200/80">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Překmit</div>
+                  <div id="pid-overshoot" class="font-mono text-base font-extrabold text-amber-600">0.0 %</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200/80">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Trvalá odchylka e(∞)</div>
+                  <div id="pid-error" class="font-mono text-base font-extrabold text-emerald-600">0.00</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200/80">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Žádaná hodnota w</div>
+                  <div class="font-mono text-base font-extrabold text-blue-600">1.00 (100%)</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 space-y-5 bg-slate-50/70 border border-slate-200/80 rounded-2xl p-5">
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-2">
+                  <span>Proporcionální K_p (P)</span>
+                  <span id="pid-kp-val" class="font-mono text-indigo-600">2.20</span>
+                </div>
+                <input type="range" id="pid-kp" min="0" max="6" step="0.1" value="2.2" class="w-full" oninput="drawPID()">
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-2">
+                  <span>Integrační K_i (I)</span>
+                  <span id="pid-ki-val" class="font-mono text-indigo-600">1.10</span>
+                </div>
+                <input type="range" id="pid-ki" min="0" max="4" step="0.05" value="1.1" class="w-full" oninput="drawPID()">
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-2">
+                  <span>Derivační K_d (D)</span>
+                  <span id="pid-kd-val" class="font-mono text-indigo-600">0.45</span>
+                </div>
+                <input type="range" id="pid-kd" min="0" max="2" step="0.05" value="0.45" class="w-full" oninput="drawPID()">
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200/80 text-xs text-slate-600 space-y-1">
+                <p><strong>P složka:</strong> Zrychluje odezvu, sama o sobě má trvalou odchylku.</p>
+                <p><strong>I složka:</strong> Odstraňuje trvalou regulační odchylku na nulu.</p>
+                <p><strong>D složka:</strong> Tlumí překmity a reaguje na rychlost změny.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 3: INTERACTIVE LOGIC GATE & PLC TESTER -->
+        <div id="lab-logic" class="lab-panel hidden bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-card space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold">ELA • Otázka 18 (CIT) & ATS • PLC</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-1">Interaktivní Logická Brána & PLC Tester</h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="setGate('AND')" class="gate-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white" data-gate="AND">AND</button>
+              <button onclick="setGate('OR')" class="gate-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700" data-gate="OR">OR</button>
+              <button onclick="setGate('NAND')" class="gate-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700" data-gate="NAND">NAND</button>
+              <button onclick="setGate('NOR')" class="gate-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700" data-gate="NOR">NOR</button>
+              <button onclick="setGate('XOR')" class="gate-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700" data-gate="XOR">XOR</button>
+              <button onclick="setGate('XNOR')" class="gate-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700" data-gate="XNOR">XNOR</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Interactive Circuit -->
+            <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-6 flex items-center justify-around gap-4">
+              <!-- Inputs A & B -->
+              <div class="space-y-4">
+                <button onclick="toggleLogicInput('A')" id="logic-in-a" class="w-24 py-3 rounded-xl font-mono font-extrabold text-sm border-2 transition flex items-center justify-between px-3.5 bg-white border-slate-300 text-slate-700">
+                  <span>A (%I0.0)</span>
+                  <span id="logic-val-a" class="px-1.5 py-0.5 rounded bg-slate-200 text-xs">0</span>
+                </button>
+                <button onclick="toggleLogicInput('B')" id="logic-in-b" class="w-24 py-3 rounded-xl font-mono font-extrabold text-sm border-2 transition flex items-center justify-between px-3.5 bg-white border-slate-300 text-slate-700">
+                  <span>B (%I0.1)</span>
+                  <span id="logic-val-b" class="px-1.5 py-0.5 rounded bg-slate-200 text-xs">0</span>
+                </button>
+              </div>
+
+              <!-- Gate Symbol Box -->
+              <div class="flex flex-col items-center">
+                <div class="w-28 h-24 rounded-2xl bg-white border-2 border-blue-600 shadow-card flex flex-col items-center justify-center">
+                  <span id="logic-gate-symbol" class="font-mono text-2xl font-extrabold text-blue-600">&amp;</span>
+                  <span id="logic-gate-name" class="text-xs font-bold text-slate-500 mt-1">AND</span>
+                </div>
+                <div id="logic-boolean" class="mt-2 font-mono text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">Q = A · B</div>
+              </div>
+
+              <!-- Output Q LED -->
+              <div class="flex flex-col items-center gap-2">
+                <div id="logic-led" class="w-16 h-16 rounded-full border-4 border-slate-300 bg-slate-200 flex items-center justify-center font-mono text-xl font-extrabold text-slate-500 transition-all duration-300">
+                  0
+                </div>
+                <span class="font-mono text-xs font-bold text-slate-600">Q (%Q0.0)</span>
+              </div>
+            </div>
+
+            <!-- Live Truth Table -->
+            <div class="lg:col-span-5">
+              <table class="w-full text-center border-collapse bg-white border border-slate-200 rounded-xl overflow-hidden text-xs font-mono">
+                <thead class="bg-slate-100 text-slate-600 font-bold">
+                  <tr>
+                    <th class="py-2.5 border-b border-slate-200">Vstup A</th>
+                    <th class="py-2.5 border-b border-slate-200">Vstup B</th>
+                    <th class="py-2.5 border-b border-slate-200 text-blue-700">Výstup Q</th>
+                  </tr>
+                </thead>
+                <tbody id="logic-truth-body">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 4: ENGINEERING CALCULATORS -->
+        <div id="lab-calcs" class="lab-panel hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- IPv4 Subnet & Binary Calculator -->
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-subtle space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[11px] font-bold">ATS • Otázka 13</span>
+              <i data-lucide="network" class="w-4 h-4 text-blue-600"></i>
+            </div>
+            <h3 class="font-bold text-base text-slate-900">IPv4 Subnet & Třídy</h3>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="col-span-2">
+                <label class="text-[11px] font-bold text-slate-500">IPv4 Adresa</label>
+                <input type="text" id="calc-ip" value="192.168.10.25" oninput="calculateIP()" class="w-full mt-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs">
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-500">/CIDR</label>
+                <input type="number" id="calc-cidr" value="26" min="1" max="32" oninput="calculateIP()" class="w-full mt-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs">
+              </div>
+            </div>
+            <div id="ip-output" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 font-mono text-xs space-y-1.5"></div>
+          </div>
+
+          <!-- Number Systems Converter -->
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-subtle space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[11px] font-bold">ELA • Otázka 17 (CIT)</span>
+              <i data-lucide="binary" class="w-4 h-4 text-emerald-600"></i>
+            </div>
+            <h3 class="font-bold text-base text-slate-900">Převodník soustav</h3>
+            <div class="space-y-2">
+              <div>
+                <label class="text-[11px] font-bold text-slate-500">Desítková (DEC)</label>
+                <input type="number" id="conv-dec" value="42" oninput="convertBase('dec')" class="w-full mt-0.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs">
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-500">Dvojková (BIN)</label>
+                <input type="text" id="conv-bin" value="101010" oninput="convertBase('bin')" class="w-full mt-0.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs">
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-500">Šestnáctková (HEX)</label>
+                  <input type="text" id="conv-hex" value="2A" oninput="convertBase('hex')" class="w-full mt-0.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs uppercase">
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-500">Osmičková (OCT)</label>
+                  <input type="text" id="conv-oct" value="52" oninput="convertBase('oct')" class="w-full mt-0.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs">
+                </div>
+              </div>
+            </div>
+            <div id="conv-bcd" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200/70 font-mono text-xs text-emerald-900">BCD (8421): 0100 0010</div>
+          </div>
+
+          <!-- RLC AC Impedance Calculator -->
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-subtle space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[11px] font-bold">ELA • SIZ / ELT</span>
+              <i data-lucide="activity" class="w-4 h-4 text-indigo-600"></i>
+            </div>
+            <h3 class="font-bold text-base text-slate-900">Kalkulačka RLC obvodu</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[11px] font-bold text-slate-500">f [Hz]</label>
+                <input type="number" id="rlc-f" value="50" oninput="calculateRLC()" class="w-full mt-0.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs">
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-500">R [Ω]</label>
+                <input type="number" id="rlc-r" value="100" oninput="calculateRLC()" class="w-full mt-0.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs">
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-500">L [mH]</label>
+                <input type="number" id="rlc-l" value="150" oninput="calculateRLC()" class="w-full mt-0.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs">
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-500">C [µF]</label>
+                <input type="number" id="rlc-c" value="22" oninput="calculateRLC()" class="w-full mt-0.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs">
+              </div>
+            </div>
+            <div id="rlc-output" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 font-mono text-xs space-y-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. POTÍTKO & LOTTERY SIMULATOR ==================== -->
+      <section id="view-potitko" class="view-section hidden animate-view space-y-6">
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-card">
+          <div class="max-w-2xl mx-auto text-center space-y-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-100">
+              <i data-lucide="dices" class="w-3.5 h-3.5"></i> Simulátor ostré ústní maturitní zkoušky
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Losování otázky & Potítko</h2>
+            <p class="text-sm text-slate-600">Vyber režim losování, vytáhni si číslo, sepiš osnovu během 15 minut na potítku a pak si vyzkoušej 15minutovou obhajobu před komisí.</p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <div class="inline-flex bg-slate-100 p-1 rounded-xl text-xs font-bold">
+                <button onclick="setDrawMode('ATS')" data-mode="ATS" class="draw-mode-btn px-3.5 py-2 rounded-lg bg-white text-blue-600 shadow-subtle">ATS (1–25)</button>
+                <button onclick="setDrawMode('ELA')" data-mode="ELA" class="draw-mode-btn px-3.5 py-2 rounded-lg text-slate-600">ELA (1–25)</button>
+                <button onclick="setDrawMode('WEAK')" data-mode="WEAK" class="draw-mode-btn px-3.5 py-2 rounded-lg text-slate-600">Jen slabé</button>
+              </div>
+              <button onclick="startLottery()" id="lottery-btn" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-sm font-bold shadow-elevated transition flex items-center gap-2">
+                <i data-lucide="shuffle" class="w-4 h-4"></i> Vylosovat otázku
+              </button>
+            </div>
+          </div>
+
+          <!-- Potítko Workspace -->
+          <div id="potitko-workspace" class="hidden mt-8 max-w-4xl mx-auto space-y-5">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+                <div class="flex items-center gap-3.5">
+                  <div id="pot-num" class="w-14 h-14 rounded-2xl bg-blue-600 text-white font-mono text-2xl font-extrabold flex items-center justify-center shrink-0">#1</div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span id="pot-subj" class="px-2 py-0.5 rounded bg-blue-100 text-blue-700 text-xs font-bold">ATS</span>
+                      <span id="pot-mod" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-xs font-bold">AES</span>
+                      <span id="pot-teacher" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-semibold">Ing. Ptáček</span>
+                    </div>
+                    <h3 id="pot-title" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Otázka</h3>
+                  </div>
+                </div>
+
+                <!-- Dual Timers: Potítko (15m) + Ústní (15m) -->
+                <div class="flex items-center gap-2 shrink-0">
+                  <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-center">
+                    <div class="text-[10px] font-bold uppercase text-slate-400">Potítko</div>
+                    <div id="timer-potitko" class="font-mono text-lg font-extrabold text-blue-600">15:00</div>
+                    <button onclick="toggleExamTimer('potitko')" id="btn-timer-potitko" class="text-[11px] font-bold text-slate-600 hover:text-blue-600">Start</button>
+                  </div>
+                  <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-center">
+                    <div class="text-[10px] font-bold uppercase text-slate-400">Ústní zkouška</div>
+                    <div id="timer-oral" class="font-mono text-lg font-extrabold text-emerald-600">15:00</div>
+                    <button onclick="toggleExamTimer('oral')" id="btn-timer-oral" class="text-[11px] font-bold text-slate-600 hover:text-emerald-600">Start</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scratchpad -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-bold uppercase tracking-wider text-slate-500">📝 Poznámkový papír na potítko</label>
+                  <button onclick="togglePotitkoSolution()" class="px-3 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">
+                    👁️ Odhalit vzorovou osnovu
+                  </button>
+                </div>
+                <textarea id="pot-scratchpad" rows="5" placeholder="Sepiš si hlavní body osnovy, schémata, vzorce a příklady z praxe..." class="w-full p-3.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"></textarea>
+              </div>
+
+              <!-- Hidden Solution -->
+              <div id="pot-solution" class="hidden p-4 bg-white border border-emerald-200 rounded-xl space-y-2 text-sm text-slate-700"></div>
+
+              <!-- Self-grading 1-5 -->
+              <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs font-bold text-slate-600">Ohodnoť svůj výkon známkou (uloží se do pokroku):</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="gradePotitko(1)" class="w-9 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition" title="Výborně – Umím na 1">1</button>
+                  <button onclick="gradePotitko(2)" class="w-9 h-9 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold text-sm transition" title="Chvalitebně">2</button>
+                  <button onclick="gradePotitko(3)" class="w-9 h-9 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold text-sm transition" title="Dobře – Učím se">3</button>
+                  <button onclick="gradePotitko(4)" class="w-9 h-9 rounded-xl bg-orange-100 hover:bg-orange-200 text-orange-800 font-extrabold text-sm transition" title="Dostatečně – Zopakovat">4</button>
+                  <button onclick="gradePotitko(5)" class="w-9 h-9 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-extrabold text-sm transition" title="Nedostatečně – Nutno doučit">5</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. 3D FLASHCARDS & QUIZ ARENA ==================== -->
+      <section id="view-practice" class="view-section hidden animate-view grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 3D Flashcards -->
+        <div class="lg:col-span-6 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-subtle flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Aktivní vybavování</span>
+                <h2 class="text-xl font-extrabold text-slate-900">3D Otočné kartičky</h2>
+              </div>
+              <select id="fc-filter" onchange="filterFlashcards()" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                <option value="ALL">Vše (ATS + ELA)</option>
+                <option value="ATS">Pouze ATS</option>
+                <option value="ELA">Pouze ELA</option>
+              </select>
+            </div>
+
+            <div class="perspective-1000 w-full h-64 sm:h-72 cursor-pointer my-4" onclick="flipFlashcard()">
+              <div id="fc-inner" class="preserve-3d relative w-full h-full">
+                <!-- Front -->
+                <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-slate-50 to-blue-50/50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between shadow-subtle">
+                  <div class="flex items-center justify-between">
+                    <span id="fc-badge" class="px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-700 text-xs font-bold">ATS</span>
+                    <span class="text-[11px] text-slate-400 font-medium">Mezerník / klik pro otočení</span>
+                  </div>
+                  <h3 id="fc-front" class="text-center text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h3>
+                  <div id="fc-counter" class="text-center text-xs font-mono text-slate-400">1 / 16</div>
+                </div>
+                <!-- Back -->
+                <div class="backface-hidden rotate-y-180 absolute inset-0 bg-white border-2 border-blue-600 rounded-2xl p-6 flex flex-col justify-between shadow-card">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">Odpověď</span>
+                    <span class="text-[11px] text-slate-400">Klikni zpět ↺</span>
+                  </div>
+                  <p id="fc-back" class="text-center text-sm sm:text-base font-medium text-slate-800 leading-relaxed overflow-y-auto"></p>
+                  <div class="text-center text-xs font-semibold text-blue-600">Šipky ← / → pro hodnocení</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <button onclick="rateFlashcard(false)" class="py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">
+              ← Zopakovat později
+            </button>
+            <button onclick="rateFlashcard(true)" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+              Umím (+10 XP) →
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Arena (24 Questions) -->
+        <div class="lg:col-span-6 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-subtle flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">24 odborných otázek</span>
+                <h2 class="text-xl font-extrabold text-slate-900">Maturitní Kvíz Aréna</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="quiz-streak" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold">🔥 0</span>
+                <span id="quiz-score" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-mono font-bold">0/0</span>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-center justify-between">
+                  <span id="quiz-topic" class="text-[11px] font-bold uppercase text-blue-600">Okruh</span>
+                  <span id="quiz-num" class="text-[11px] font-mono text-slate-400">1 / 24</span>
+                </div>
+                <h3 id="quiz-q" class="font-bold text-base text-slate-900 mt-1"></h3>
+              </div>
+
+              <div id="quiz-opts" class="space-y-2"></div>
+              <div id="quiz-fb" class="hidden p-3.5 rounded-xl text-xs sm:text-sm font-medium"></div>
+            </div>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-slate-100 flex justify-end">
+            <button onclick="nextQuiz()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+              Další otázka →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. PRACTICAL EXAM S4E/S ==================== -->
+      <section id="view-practical" class="view-section hidden animate-view space-y-6">
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-subtle flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold">Skupina S4E/S • 15 žáků, 2 dny, skupiny po 5</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-1.5">Praktická maturitní zkouška (6 úloh)</h2>
+            <p class="text-sm text-slate-500">Odškrtávej jednotlivé kroky u každé úlohy – jakmile splníš všechny kroky, úloha se započítá jako hotová.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-right shrink-0">
+            <div class="text-xs text-slate-500 font-medium">Připravenost na praktickou</div>
+            <div id="prac-badge" class="font-mono text-xl font-extrabold text-blue-600">0 / 6 úloh</div>
+          </div>
+        </div>
+
+        <div id="practical-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-30 flex items-center justify-around py-2 px-1">
+    <button data-tab="dashboard" onclick="switchTab('dashboard')" class="mob-nav flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-bold">
+      <i data-lucide="layout-dashboard" class="w-5 h-5"></i><span>Grafy</span>
+    </button>
+    <button data-tab="questions" onclick="switchTab('questions')" class="mob-nav flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-bold">
+      <i data-lucide="book-open" class="w-5 h-5"></i><span>Otázky</span>
+    </button>
+    <button data-tab="lab" onclick="switchTab('lab')" class="mob-nav flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-bold">
+      <i data-lucide="cpu" class="w-5 h-5"></i><span>Lab</span>
+    </button>
+    <button data-tab="potitko" onclick="switchTab('potitko')" class="mob-nav flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-bold">
+      <i data-lucide="dices" class="w-5 h-5"></i><span>Potítko</span>
+    </button>
+    <button data-tab="practice" onclick="switchTab('practice')" class="mob-nav flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-bold">
+      <i data-lucide="layers" class="w-5 h-5"></i><span>Kvíz</span>
+    </button>
+    <button data-tab="practical" onclick="switchTab('practical')" class="mob-nav flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-bold">
+      <i data-lucide="wrench" class="w-5 h-5"></i><span>Praxe</span>
+    </button>
+  </nav>
+
+  <!-- ==================== QUESTION DETAIL MODAL ==================== -->
+  <div id="question-modal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-view">
+      <div class="sticky top-0 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-100 flex items-start justify-between gap-4 z-10">
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="m-num" class="px-2 py-0.5 rounded bg-blue-600 text-white font-mono text-xs font-bold">#1</span>
+            <span id="m-subj" class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-xs font-bold">ATS</span>
+            <span id="m-mod" class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-bold">AES</span>
+            <span id="m-teacher" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-xs font-semibold">Ing. Ptáček</span>
+          </div>
+          <h2 id="m-title" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5"></h2>
+        </div>
+        <button onclick="closeQuestionModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- Status Switcher -->
+        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs font-bold text-slate-600">Stav zvládnutí:</span>
+          <div class="flex items-center gap-2">
+            <button onclick="setModalStatus('none')" id="ms-none" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition">⚪ Nezačato</button>
+            <button onclick="setModalStatus('learning')" id="ms-learning" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition">🟡 Učím se</button>
+            <button onclick="setModalStatus('mastered')" id="ms-mastered" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition">🟢 Umím na 1</button>
+          </div>
+        </div>
+
+        <!-- Outline -->
+        <div>
+          <h3 class="font-bold text-sm text-slate-900 mb-2 flex items-center gap-2"><i data-lucide="list-checks" class="w-4 h-4 text-blue-600"></i> Osnova odpovědi na potítko</h3>
+          <ul id="m-outline" class="space-y-2 text-sm text-slate-700 bg-white border border-slate-200/80 rounded-xl p-4"></ul>
+        </div>
+
+        <!-- Formulas & Keywords -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-blue-50/50 border border-blue-100 space-y-2">
+            <div class="text-xs font-bold uppercase text-blue-700">🔑 Klíčové pojmy</div>
+            <div id="m-keywords" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-100 space-y-2">
+            <div class="text-xs font-bold uppercase text-indigo-700">📐 Vzorce & Parametry</div>
+            <div id="m-formulas" class="font-mono text-xs text-slate-800 space-y-1"></div>
+          </div>
+        </div>
+
+        <!-- Commission Tip -->
+        <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/70 text-xs sm:text-sm text-emerald-950">
+          <strong class="text-emerald-800">💡 Na co se ptá komise:</strong> <span id="m-tip"></span>
+        </div>
+
+        <!-- Personal Notes -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="font-bold text-sm text-slate-900">✍️ Vlastní poznámky (automaticky se ukládají)</label>
+            <span id="m-saved" class="text-xs font-semibold text-emerald-600 opacity-0 transition-opacity">✓ Uloženo</span>
+          </div>
+          <textarea id="m-notes" rows="4" oninput="saveModalNote()" placeholder="Sem si dopiš poznámky ze sešitu, zapojení nebo vlastní tahák..." class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CTRL+K COMMAND PALETTE ==================== -->
+  <div id="cmd-modal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 p-4" onclick="if(event.target===this) closeCommandPalette()">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden animate-view">
+      <div class="flex items-center px-4 py-3 border-b border-slate-100 gap-3">
+        <i data-lucide="search" class="w-5 h-5 text-blue-600"></i>
+        <input type="text" id="cmd-input" oninput="renderCommandResults()" placeholder="Hledej libovolnou z 50 otázek, simulátor nebo úlohu..." class="flex-1 text-sm text-slate-900 focus:outline-none">
+        <kbd class="px-2 py-0.5 rounded bg-slate-100 text-[11px] font-mono text-slate-500">ESC</kbd>
+      </div>
+      <div id="cmd-results" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-20 lg:bottom-6 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <script>
+    // ==================== OFFICIAL DATA (SPŠ ELIT DOBRUŠKA S4E/S 2026/2027) ====================
+    const TEACHERS = {
+      Pt: "Ing. Stanislav Ptáček",
+      Jc: "Ing. František Jakubec",
+      Vt: "Ing. Jiří Vintera"
+    };
+
+    const MODULES_ORDER = ["AES", "TPS-Sítě", "TPS-HW", "MPS", "SIZ", "ELT", "CIT", "EMD"];
+
+    const QUESTIONS = [
+      // ATS 1-10: AES (Pt)
+      { id:"ATS-1", num:1, subject:"ATS", module:"AES", teacher:"Pt", title:"Řízení a regulace, základní pojmy a vztahy.",
+        outline:["Rozdíl mezi řízením (otevřený řetězec) a regulací (uzavřená zpětná vazba).","Blokové schéma regulačního obvodu: soustava, regulátor, akční člen, snímač.","Veličiny: žádaná w(t), regulovaná y(t), odchylka e(t)=w-y, akční u(t), poruchová z(t).","Statické a dynamické vlastnosti soustav (zesílení K, dopravní zpoždění Tu, časová konstanta Tn).","Stabilita regulačního obvodu a kritéria kvality regulace (překmit, doba regulace)."],
+        keywords:["Zpětná vazba","Regulační odchylka e(t)","Přechodová charakteristika","Dopravní zpoždění","Stabilita"],
+        formulas:["e(t) = w(t) - y(t)","G(s) = Y(s) / U(s)"],
+        tip:"Na potítko nakresli čisté blokové schéma regulačního obvodu se všemi signály (w, e, u, z, y)."
+      },
+      { id:"ATS-2", num:2, subject:"ATS", module:"AES", teacher:"Pt", title:"Průmyslové automaty, PLC.",
+        outline:["Vývoj PLC jako náhrady reléové logiky, rozdíly oproti běžnému PC (odolnost, real-time).","Architektura PLC: CPU, paměti (RAM/Flash), zdroj, I/O moduly (DI, DO, AI, AO), sběrnice.","Cyklus PLC (Scan Cycle): čtení vstupů → běh programu → zápis výstupů → diagnostika.","Programovací jazyky dle normy IEC 61131-3: LD, FBD, ST, IL, SFC.","Průmyslová komunikace (Profinet, Modbus, Profibus, EtherCAT)."],
+        keywords:["IEC 61131-3","Scan Cycle","DI/DO/AI/AO","Galvanické oddělení","PLC Teco"],
+        formulas:["T_cyklu = T_čtení + T_program + T_zápis"],
+        tip:"Uveď příklad ze školy (PLC Teco Foxtrot) a vysvětli galvanické oddělení vstupů optočleny."
+      },
+      { id:"ATS-3", num:3, subject:"ATS", module:"AES", teacher:"Pt", title:"Prostředky pro získávání informací.",
+        outline:["Rozdělení snímačů (aktivní/pasivní, analogové/binární, kontaktní/bezkontaktní).","Snímače přiblížení: indukční (kovy), kapacitní (vše), optické, ultrazvukové, enkodéry.","Snímače teploty: Pt100/Pt1000, NTC/PTC termistory, termočlánky (Seebeckův jev).","Snímače tlaku, průtoku, hladiny a síly (tenzometry v můstku).","Unifikované analogové výstupy: proudová smyčka 4–20 mA a napěťový 0–10 V."],
+        keywords:["Pt100","Termočlánek","Indukční vs. kapacitní","4–20 mA","Enkodér"],
+        formulas:["R(t) = R₀·(1 + α·Δt)","4 mA = 0 %, 20 mA = 100 %"],
+        tip:"Vysvětli výhodu 4–20 mA (živá nula = detekce přerušení vodiče při 0 mA, imunita vůči úbytku napětí)."
+      },
+      { id:"ATS-4", num:4, subject:"ATS", module:"AES", teacher:"Pt", title:"Prostředky pro přenos informace.",
+        outline:["Analogový vs. digitální přenos, sériový vs. paralelní, simplex/half-duplex/full-duplex.","Převodníky A/D a D/A: vzorkování (Shannonův teorém), kvantování, kódování.","Sériové linky v průmyslu: RS-232 (nesymetrická) vs. RS-485 (diferenciální, až 1200 m).","Průmyslové sběrnice: Modbus RTU/TCP, Profibus DP, Profinet, CAN.","Bezdrátový přenos v IoT (LoRaWAN, ZigBee, Wi-Fi) a ochrana proti EMI rušení."],
+        keywords:["RS-485","Diferenciální přenos","A/D převodník","Shannonův teorém","Modbus"],
+        formulas:["f_vz ≥ 2 · f_max"],
+        tip:"Zdůrazni princip diferenciálního přenosu u RS-485 (kroucená dvojlinka A/B potlačuje souhlasné rušení)."
+      },
+      { id:"ATS-5", num:5, subject:"ATS", module:"AES", teacher:"Pt", title:"Prostředky pro zpracování informace, regulátory.",
+        outline:["Nespojité regulátory: dvoupolohový (termostat s hysterezí) a třípolohový.","Spojité lineární regulátory: P, I, D a jejich kombinace PI, PD, PID.","Vliv jednotlivých složek P, I, D na přechodovou charakteristiku a trvalou odchylku.","Metody nastavování PID (Ziegler-Nichols, experimentální ladění).","Realizace regulátorů: analogové (OZ), číslicové (PLC, MCU) a fuzzy regulátory."],
+        keywords:["PID regulátor","Hystereze","Trvalá odchylka","Ziegler-Nichols","Operační zesilovač"],
+        formulas:["u(t) = Kp·e + Ki∫e dt + Kd·(de/dt)"],
+        tip:"Vyzkoušej si simulátor PID v naší Laboratoři a nakresli komisi průběh odezvy pro P, PI a PID."
+      },
+      { id:"ATS-6", num:6, subject:"ATS", module:"AES", teacher:"Pt", title:"Akční členy.",
+        outline:["Úloha akčního členu – převod řídicího signálu na silový zásah do soustavy.","Rozdělení podle pomocné energie: elektrické, pneumatické, hydraulické.","Elektrické: stykače, SSR (polovodičová relé), servopohony, elektromagnetické ventily.","Pneumatické a hydraulické válce (jednočinné, dvojčinné), rozváděče 3/2, 5/2.","Regulační ventily a klapky (lineární a rovnoprocentní průtoková charakteristika)."],
+        keywords:["Servopohon","SSR relé","Pneumatický válec","Rozváděč 5/2","Regulační ventil"],
+        formulas:["F = p · S (síla pístu)"],
+        tip:"Porovnej pneumatiku (čistá, rychlá, do Ex prostředí), hydrauliku (obrovské síly) a elektropohony (přesnost)."
+      },
+      { id:"ATS-7", num:7, subject:"ATS", module:"AES", teacher:"Pt", title:"Motory a jejich regulace, elektrické pohony.",
+        outline:["Struktura elektrického pohonu: zdroj, měnič, motor, převod, snímač, řízení.","Asynchronní motory: řízení otáček frekvenčním měničem (skalární U/f, vektorové).","Blokové schéma frekvenčního měniče: usměrňovač, DC meziobvod, IGBT střídač (PWM).","Stejnosměrné motory: regulace napětím kotvy a odbuzováním.","Synchronní servomotory (PMSM/BLDC) a krokové motory v přesném polohování."],
+        keywords:["Frekvenční měnič","PWM modulace","Vektorové řízení","Krokový motor","BLDC"],
+        formulas:["nₛ = 60·f / p","U / f = konst."],
+        tip:"Nakresli blokové schéma frekvenčního měniče a vysvětli funkci brzdného odporu v DC meziobvodu."
+      },
+      { id:"ATS-8", num:8, subject:"ATS", module:"AES", teacher:"Pt", title:"Základy robotiky.",
+        outline:["Pojmy: průmyslový robot, stupně volnosti (DOF), pracovní prostor, opakovatelnost.","Kinematické struktury: kartézský, SCARA, kloubový (6 os), paralelní (Delta).","Části robotu: mechanika, servopohony, řídicí systém, senzory, efektor (chapadlo).","Programování: online (Teach Pendant – PTP, LIN, CIRC) a offline (3D simulace).","Kolaborativní roboty (koboty) a bezpečnost pracoviště (světelné závory)."],
+        keywords:["DOF (stupně volnosti)","SCARA / Delta / 6-osý","Teach Pendant","PTP / LIN / CIRC","Kobot"],
+        formulas:["Opakovatelnost ≈ ±0,02 mm"],
+        tip:"Rozliš pohyb PTP (Point-to-Point – nejrychlejší dráha) a LIN (přesná přímka nástroje)."
+      },
+      { id:"ATS-9", num:9, subject:"ATS", module:"AES", teacher:"Pt", title:"Systémy pro automatizaci budov.",
+        outline:["Cíle BMS (Building Management System): úspora energií, komfort, bezpečnost.","Řízené technologie: HVAC (topení, chlazení, rekuperace), osvětlení (DALI), stínění.","Topologie: centralizované (PLC – Teco Foxtrot, Loxone) vs. decentralizované (KNX).","Komunikační protokoly: KNX, DALI, BACnet, Modbus, bezdrátové (ZigBee, Matter).","Vizualizace, SCADA a vzdálený dohled budovy."],
+        keywords:["BMS","KNX","DALI","HVAC","Teco Foxtrot"],
+        formulas:["KNX TP: 9600 bit/s, 29 V DC"],
+        tip:"Uveď rozdíl mezi centralizovaným PLC (vše v rozváděči) a decentralizovaným KNX (inteligence v prvcích)."
+      },
+      { id:"ATS-10", num:10, subject:"ATS", module:"AES", teacher:"Pt", title:"Vlastnosti a nasazení elektronických zabezpečovacích systémů.",
+        outline:["Účel EZS (PZTS), stupně zabezpečení 1–4 dle ČSN EN 50131.","Architektura: ústředna, zálohovací akumulátor, klávesnice, detektory, sirény, PCO.","Detektory: PIR, MW (Dopplerův jev), duální (PIR+MW), magnetické, GBS (tříštění skla).","Zapojení zón: jednoduché a dvojité vyvážení (EOL rezistory – klid, poplach, tamper, zkrat).","Navazující systémy: EPS (požární), EKV (přístup), CCTV (kamery)."],
+        keywords:["PZTS / EZS","PIR + MW","Dvojité vyvážení (EOL)","Tamper","PCO"],
+        formulas:["Klid = R1, Poplach = R1+R2, Tamper = ∞"],
+        tip:"Toto téma je i v praktické maturitě (úloha 4)! Nakresli schéma dvojitě vyvážené smyčky."
+      },
+
+      // ATS 11-15: TPS-Sítě (Jc)
+      { id:"ATS-11", num:11, subject:"ATS", module:"TPS-Sítě", teacher:"Jc", title:"Modely sítí, zařízení v síti",
+        outline:["Referenční model ISO/OSI (7 vrstev od fyzické po aplikační) a jednotky PDU (bit, rámec, paket, segment).","Model TCP/IP (4 vrstvy) a jeho mapování na ISO/OSI.","Aktivní prvky: Repeater/Hub (L1), Switch (L2 – MAC tabulka), Router (L3 – směrování), Firewall.","Princip přepínání (switching) vs. směrování (routing).","Rozdělení sítí (PAN, LAN, MAN, WAN) a fyzické topologie (hvězda, strom, mesh)."],
+        keywords:["ISO/OSI (7 vrstev)","TCP/IP","Switch (L2)","Router (L3)","PDU"],
+        formulas:["L1=bit, L2=rámec, L3=paket, L4=segment"],
+        tip:"U Ing. Jakubce vyjmenuj všech 7 vrstev ISO/OSI přesně popořadě a přiřaď k nim protokoly i prvky."
+      },
+      { id:"ATS-12", num:12, subject:"ATS", module:"TPS-Sítě", teacher:"Jc", title:"Přenosová média",
+        outline:["Kroucená dvojlinka (UTP, FTP, STP; Cat5e, Cat6, Cat6A), konektor RJ-45, normy T568A/T568B.","Koaxiální kabel (konstrukce, impedance 50 Ω / 75 Ω).","Optická vlákna: úplný odraz světla, jednovidová (SM – 9/125 µm) vs. mnohovidová (MM – 50/125 µm).","Optické konektory (LC, SC, ST), vlnové délky (850/1310/1550 nm), imunita vůči EMI.","Bezdrátová média (Wi-Fi 2,4/5/6 GHz, mikrovlnné spoje)."],
+        keywords:["UTP / STP","T568A / T568B","Single-mode vs. Multi-mode","Úplný odraz","LC / SC"],
+        formulas:["Max. délka Ethernet TP = 100 m"],
+        tip:"Uměj zpaměti pořadí barev v T568B: BO, O, BZ, M, BM, Z, BH, H."
+      },
+      { id:"ATS-13", num:13, subject:"ATS", module:"TPS-Sítě", teacher:"Jc", title:"Třídy IP adres",
+        outline:["Struktura IPv4 (32 bitů, 4 oktety), síťová a hostitelská část, maska sítě.","Třídy IPv4: A (1–126, /8), B (128–191, /16), C (192–223, /24), D (multicast), E.","Privátní rozsahy RFC 1918 (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16), loopback 127.0.0.1.","Beztřídní adresování CIDR a subnetting (síť, broadcast, počet hostů).","NAT/PAT a základy IPv6 (128 bitů, hexadecimální zápis)."],
+        keywords:["Třídy A–E","RFC 1918","CIDR & Subnetting","Broadcast","NAT / IPv6"],
+        formulas:["Počet hostů = 2^(32 - prefix) - 2"],
+        tip:"Použij naši IPv4 kalkulačku v Laboratoři a natrénuj rychlé podsíťování /25, /26, /27, /28."
+      },
+      { id:"ATS-14", num:14, subject:"ATS", module:"TPS-Sítě", teacher:"Jc", title:"Standardy počítačových sítí",
+        outline:["Organizace: IEEE (802.x), IETF (RFC), ISO, ITU-T.","Ethernet (IEEE 802.3): metoda CSMA/CD, struktura rámce, Fast/Gigabit/10GbE, PoE (802.3af/at/bt).","Wi-Fi (IEEE 802.11 a/b/g/n/ac/ax/be): metoda CSMA/CA, zabezpečení WPA2/WPA3.","Virtuální sítě VLAN (IEEE 802.1Q – 4B tag, access vs. trunk porty).","Protokol STP (IEEE 802.1D) proti smyčkám v síti."],
+        keywords:["IEEE 802.3","IEEE 802.11","CSMA/CD vs. CA","VLAN 802.1Q","PoE"],
+        formulas:["Ethernet MTU = 1500 B"],
+        tip:"Vysvětli rozdíl mezi CSMA/CD (detekce kolize na kabelu) a CSMA/CA (vyhýbání se kolizím ve Wi-Fi)."
+      },
+      { id:"ATS-15", num:15, subject:"ATS", module:"TPS-Sítě", teacher:"Jc", title:"Protokoly aplikační vrstvy",
+        outline:["Model klient-server vs. P2P, koncept portů (0–1023 well-known).","Web: HTTP (80, GET/POST, kódy 200/404/500) a HTTPS (443, šifrování TLS).","Infrastruktura: DNS (53, záznamy A/AAAA/MX/CNAME) a DHCP (67/68, proces DORA).","Pošta: SMTP (25/587), POP3 (110), IMAP (143/993).","Soubory a vzdálená správa: FTP (20/21), SSH/SFTP (22), Telnet (23)."],
+        keywords:["HTTP / HTTPS","DNS & DHCP (DORA)","SMTP / IMAP / POP3","SSH (22)","TCP vs. UDP porty"],
+        formulas:["HTTP=80, HTTPS=443, DNS=53, SSH=22"],
+        tip:"Zapiš si přehledně porty a uveď, že DNS a DHCP používají primárně UDP, zatímco HTTP/SSH/SMTP používají TCP."
+      },
+
+      // ATS 16-20: TPS-HW (Jc)
+      { id:"ATS-16", num:16, subject:"ATS", module:"TPS-HW", teacher:"Jc", title:"Napájecí zdroj PC, UPS",
+        outline:["Spínaný zdroj ATX: výstupní napětí +3,3 V, +5 V, +12 V, -12 V, +5 VSB, signál Power Good.","Blokové schéma: EMI filtr, usměrňovač, aktivní PFC, spínací tranzistory, feritové trafo, zpětná vazba.","Konektory (24-pin ATX, 8-pin EPS, PCIe/12VHPWR, SATA) a certifikace 80 PLUS.","Záložní zdroje UPS: ochrana před výpadkem, podpětím a přepětím.","Topologie UPS: Off-line (Standby), Line-Interactive (AVR) a On-line (Double Conversion – 0 ms)."],
+        keywords:["Spínaný zdroj ATX","Aktivní PFC","80 PLUS","UPS On-line / Off-line","AVR"],
+        formulas:["Účinnost η = P_výst / P_vst"],
+        tip:"Porovnej 3 typy UPS podle doby přepnutí – On-line UPS má 0 ms, protože střídač běží nepřetržitě."
+      },
+      { id:"ATS-17", num:17, subject:"ATS", module:"TPS-HW", teacher:"Jc", title:"Systémová deska počítače",
+        outline:["Funkce základní desky, formáty (E-ATX, ATX, mATX, Mini-ITX).","Patice CPU (LGA Intel / AM5 AMD) a napájecí kaskáda VRM (fáze, MOSFET, cívky).","Čipset (PCH): přesun řadiče RAM a hlavních PCIe linek přímo do procesoru.","Sběrnice PCI Express (x1–x16, gen. 3.0/4.0/5.0) a paměťové sloty DDR4/DDR5.","Firmware: BIOS vs. moderní UEFI (GPT disky > 2 TB, Secure Boot) a CMOS."],
+        keywords:["Čipset (PCH)","VRM kaskáda","PCIe 4.0 / 5.0","UEFI vs. BIOS","ATX / ITX"],
+        formulas:["PCIe 4.0 x16 ≈ 31,5 GB/s"],
+        tip:"Zdůrazni, proč zmizel klasický Northbridge (integroval se přímo do CPU kvůli latenci RAM a GPU)."
+      },
+      { id:"ATS-18", num:18, subject:"ATS", module:"TPS-HW", teacher:"Jc", title:"Jednotky s optickým záznamem",
+        outline:["Princip čtení laserem: prohlubně (pit) a plošky (land) ve spirálové stopě, interference odrazu.","Generace: CD (700 MB, 780 nm), DVD (4,7 GB, 650 nm), Blu-ray (25/50 GB, 405 nm).","Vztah vlnové délky laseru a hustoty záznamu (kratší vlnová délka = menší stopa).","Typy médií: ROM (lisovaná), R (organické barvivo), RW/RE (fázová změna krystal/amorf).","Souborové systémy (ISO 9660, UDF) a dlouhodobá archivace (M-DISC)."],
+        keywords:["Pit & Land","780 / 650 / 405 nm","CD / DVD / Blu-ray","Fázová změna (RW)","UDF"],
+        formulas:["λ_CD=780nm, λ_DVD=650nm, λ_BD=405nm"],
+        tip:"Přesné vlnové délky laserů a vysvětlení fázové změny u přepisovatelných disků RW jsou klíčové."
+      },
+      { id:"ATS-19", num:19, subject:"ATS", module:"TPS-HW", teacher:"Jc", title:"Diskové jednotky",
+        outline:["HDD: magnetické plotny (PMR/SMR), hlavy, otáčky 5400/7200 RPM, přístupová doba.","SSD: paměti NAND Flash (SLC, MLC, TLC, QLC), řadič, Wear Leveling, příkaz TRIM.","Rozhraní: SATA III (6 Gbit/s, AHCI) vs. M.2 / PCIe s protokolem NVMe.","Disková pole RAID: RAID 0 (rychlost), RAID 1 (zrcadlení), RAID 5 (parita), RAID 10.","Oddíly MBR vs. GPT a souborové systémy (NTFS, exFAT, ext4)."],
+        keywords:["HDD vs. SSD","SLC / TLC / QLC","NVMe (PCIe)","TRIM & Wear Leveling","RAID 0/1/5/10"],
+        formulas:["SATA III = 600 MB/s, NVMe Gen4 ≈ 7000 MB/s"],
+        tip:"Rozliš fyzický formát M.2 (konektor) od komunikačního protokolu NVMe (přes PCIe)."
+      },
+      { id:"ATS-20", num:20, subject:"ATS", module:"TPS-HW", teacher:"Jc", title:"Periferní zařízení počítače",
+        outline:["Rozdělení periferií: vstupní, výstupní a vstupně-výstupní.","Vstupní: klávesnice, myš (optický senzor, DPI), skenery, webkamery, mikrofony.","Monitory: panely TN, IPS, VA, OLED; rozlišení, frekvence (Hz), odezva (ms), gamut.","Tiskárny: laserové (6 fází elektrofotografie), inkoustové, termotiskárny, 3D tisk (FDM/SLA).","Rozhraní: USB (USB-C, USB4), Thunderbolt, HDMI, DisplayPort."],
+        keywords:["IPS / VA / OLED","Laserový tisk","USB-C / Thunderbolt","DisplayPort / HDMI","3D tisk FDM"],
+        formulas:["Laser: nabití→osvit→toner→přenos→zapékání→čištění"],
+        tip:"Uměj popsat 6 fází laserového tisku a rozdíly mezi panely IPS (barvy), VA (kontrast) a OLED (černá)."
+      },
+
+      // ATS 21-25: MPS (Vt)
+      { id:"ATS-21", num:21, subject:"ATS", module:"MPS", teacher:"Vt", title:"Programovatelné automaty (PLC)",
+        outline:["Kompaktní vs. modulární PLC, montáž na DIN lištu, napájení 24 V DC.","Adresování vstupů, výstupů a pamětí dle IEC 61131-3 (%IX, %QX, %MW).","Datové typy: BOOL, BYTE, INT, DINT, REAL, TIME, STRING.","Programové jednotky POU: Program (PRG), Funkce (FUN), Funkční blok (FB).","Propojení PLC s HMI panelem a SCADA vizualizací."],
+        keywords:["IEC 61131-3","POU (FUN vs. FB)","Adresování %IX/%QX","Datové typy","HMI"],
+        formulas:["FUN = bez paměti, FB = vlastní instance paměti"],
+        tip:"U Ing. Vintery přesně vysvětli rozdíl mezi funkcí (FUN) a funkčním blokem (FB, např. TON)."
+      },
+      { id:"ATS-22", num:22, subject:"ATS", module:"MPS", teacher:"Vt", title:"Práce s digitálními vstupy a výstupy a řízení (ovládání) na základě času",
+        outline:["Digitální vstupy (DI 24 V DC): logika PNP vs. NPN, ošetření zákmitů (debouncing).","Digitální výstupy (DO): reléové (AC/DC, pomalejší) vs. tranzistorové (DC, rychlé, PWM).","Klopné obvody v PLC (SR, RS – dominance) a detekce hran (R_TRIG, F_TRIG).","Standardní časovače: TON (zpožděné zapnutí), TOF (zpožděné vypnutí), TP (impulz).","Čítače (CTU, CTD, CTUD) a praktické aplikace (semafor, rozběh Y/D)."],
+        keywords:["PNP vs. NPN","Reléový vs. tranzistorový DO","R_TRIG / F_TRIG","TON / TOF / TP","CTU / CTD"],
+        formulas:["IN ↑ → TON čeká PT → Q=1"],
+        tip:"Nakresli časové diagramy pro TON, TOF a TP – to se hodí i k praktické úloze č. 3!"
+      },
+      { id:"ATS-23", num:23, subject:"ATS", module:"MPS", teacher:"Vt", title:"Řízení (ovládání) pomocí senzorů",
+        outline:["Zapojení 2-, 3- a 4-vodičových senzorů (hnědá +24V, modrá 0V, černá NO, bílá NC).","Zpracování analogových vstupů (AI): rozlišení 12–16 bitů, škálování raw hodnoty na jednotky.","Softwarová filtrace (klouzavý průměr) a komparátory s hysterezí.","Rychlé čítače (HSC) pro inkrementální enkodéry (fáze A/B pro směr otáčení).","Sekvenční řízení (SFC / Grafcet) řízené koncovými spínači a čidly."],
+        keywords:["BN/BU/BK vodiče","Škálování AI","Hystereze","Rychlý čítač HSC","SFC / Grafcet"],
+        formulas:["y = y_min + (x - x_min)/(x_max - x_min)·(y_max - y_min)"],
+        tip:"Nezapomeň na barevné značení vodičů senzorů (BN=+24V, BU=0V, BK=výstup NO)."
+      },
+      { id:"ATS-24", num:24, subject:"ATS", module:"MPS", teacher:"Vt", title:"Regulace",
+        outline:["Dvoupolohová regulace s hysterezí vs. diskrétní PID regulátor v PLC.","Volba periody vzorkování Ts (cca 1/10 nejmenší časové konstanty soustavy).","Praktické aspekty PID: Wind-up efekt (saturace I-složky) a Anti-windup, filtr D-složky.","Beznárazové přepínání režimů MAN (ruční) a AUTO (automatický).","Realizace výstupu: analogově (0–10 V / 4–20 mA) nebo pomocí PWM na SSR."],
+        keywords:["Perioda vzorkování Ts","Anti-windup","MAN / AUTO","PWM topení","PID blok"],
+        formulas:["Ts ≈ Tn / 10"],
+        tip:"Vysvětli Anti-windup – zamezuje nekonečnému načítání integrační složky při saturaci akčního členu."
+      },
+      { id:"ATS-25", num:25, subject:"ATS", module:"MPS", teacher:"Vt", title:"Bezpečnost a diagnostika řídicích jednotek",
+        outline:["Bezpečnost strojů: ISO 13849 (PL a–e), IEC 62061 (SIL 1–3).","Bezpečnostní prvky: tlačítka E-Stop (nuceně rozpínací kontakty), Safety relé (Pilz), Safety PLC.","Kategorie zastavení: Stop 0 (okamžité odpojení), Stop 1 (řízené zastavení + odpojení), Stop 2.","Diagnostika PLC: stavové LED, Watchdog timer (hlídací pes), diagnostický buffer.","EMC v rozváděči (oddělení kabelů, stínění, RC členy/varistory na cívkách)."],
+        keywords:["PL & SIL","E-Stop & Safety relé","Watchdog timer","Stop kat. 0, 1, 2","EMC"],
+        formulas:["Watchdog hlídá T_cyklu < T_max"],
+        tip:"Zmiň Watchdog timer, který při zacyklení programu bezpečně shodí výstupy PLC."
+      },
+
+      // ELA 1-10: SIZ (Pt)
+      { id:"ELA-1", num:1, subject:"ELA", module:"SIZ", teacher:"Pt", title:"Transformátory.",
+        outline:["Princip vzájemné elektromagnetické indukce, základní rovnice a převod p.","Konstrukce: jádro z křemíkových plechů (vířivé proudy), vinutí, chlazení ONAN/ONAF, Buchholzovo relé.","Stav naprázdno (ztráty ΔP_Fe), stav nakrátko (ΔP_Cu, napětí nakrátko u_k), zatížení.","Trojfázové transformátory: zapojení Y, D, Z a hodinový úhel (např. Dyn5).","Podmínky paralelního chodu a speciální transformátory (autotransformátor, PTN, PTP)."],
+        keywords:["Převod p","Ztráty Fe a Cu","Napětí nakrátko u_k","Dyn5","Buchholzovo relé"],
+        formulas:["p = U₁/U₂ = N₁/N₂ = I₂/I₁","U₁ = 4,44·f·N₁·Φ_max"],
+        tip:"Vyjmenuj všechny 4 podmínky paralelního chodu (stejný převod, hodinový úhel, u_k, výkon max 1:3)."
+      },
+      { id:"ELA-2", num:2, subject:"ELA", module:"SIZ", teacher:"Pt", title:"Asynchronní stroje.",
+        outline:["Vznik točivého magnetického pole ve 3f statoru, synchronní otáčky nₛ.","Konstrukce: stator, rotor nakrátko (klecový) vs. kroužkový rotor.","Skluz s, momentová charakteristika (záběrový M_z, zvratný M_max, jmenovitý bod).","Spouštění: přímé, hvězda-trojúhelník Y/D (snížení proudu i momentu na 1/3), softstartér, FM.","Reverzace (záměna 2 fází), brzdění a 1f asynchronní motor s kondenzátorem."],
+        keywords:["Točivé pole","Skluz s","Momentová char.","Rozběh Y/D (1/3)","Klec nakrátko"],
+        formulas:["nₛ = 60·f / p","s = (nₛ - n) / nₛ"],
+        tip:"Nakresli momentovou charakteristiku M=f(n) a vyznač na ní záběrový, zvratný a pracovní bod."
+      },
+      { id:"ELA-3", num:3, subject:"ELA", module:"SIZ", teacher:"Pt", title:"Synchronní stroje, stejnosměrné stroje.",
+        outline:["Synchronní stroje: konstrukce (hladký rotor vs. vyniklé póly, permanentní magnety).","Alternátor: buzení, podmínky přifázování do sítě, regulace jalového výkonu Q (přebuzený/podbuzený).","Stejnosměrné stroje: stator, rotor s komutátorem, reakce kotvy a komutační póly.","Buzení DC strojů: cizí, derivační, sériové (velký záběrový moment), kompaudní.","Nebezpečí rozběhu sériového DC motoru naprázdno (přeběhnutí)."],
+        keywords:["Přifázování","Komutátor","Reakce kotvy","Sériový vs. derivační","Jalový výkon Q"],
+        formulas:["n = nₛ (synchronní)","U = Uᵢ + Rₐ·Iₐ"],
+        tip:"Zdůrazni, že sériový DC motor se NIKDY nesmí spouštět naprázdno, jinak se roztrhne kotva."
+      },
+      { id:"ELA-4", num:4, subject:"ELA", module:"SIZ", teacher:"Pt", title:"Elektrické přístroje.",
+        outline:["Rozdělení přístrojů (spínací, jistící, ochranné, měřicí; nn, vn, vvn).","Elektrický oblouk a jeho zhášení (zhášecí komora, vakuum, plyn SF₆).","Spínače nn: vypínače, stykače (hlavní/pomocné kontakty), motorové spouštěče.","Jištění: pojistky (gG, aM), jističe (tepelná + zkratová spoušť; char. B, C, D).","Proudový chránič (RCD), přepěťové ochrany (SPD 1/2/3), odpojovač vs. odpínač vn."],
+        keywords:["Zhášení oblouku","Jistič B/C/D","Chránič RCD","Stykač","Odpojovač vs. odpínač"],
+        formulas:["RCD I_Δn ≤ 30 mA (doplňková ochrana)"],
+        tip:"Přesně rozliš odpojovač (vypíná bez proudu, viditelné rozpojení) a odpínač (vypíná provozní proud)."
+      },
+      { id:"ELA-5", num:5, subject:"ELA", module:"SIZ", teacher:"Pt", title:"Výkonová elektronika.",
+        outline:["Výkonové součástky: dioda, tyristor (SCR), triak, výkonový MOSFET, IGBT.","Řízené usměrňovače – řízení úhlem otevření α.","Střídavé regulátory: fázové řízení (stmívače) a spínání v nule.","DC/DC pulzní měniče: Buck (snižující), Boost (zvyšující), Buck-Boost.","Střídače (DC/AC): PWM modulace, fotovoltaické a pohonové střídače, chlazení."],
+        keywords:["Tyristor & Triak","IGBT & MOSFET","Buck / Boost","Úhel α","Střídač"],
+        formulas:["U_out = D · U_in (Buck)"],
+        tip:"Porovnej MOSFET (vysoké frekvence, nižší napětí) a IGBT (vysoké výkony a napětí, pohony)."
+      },
+      { id:"ELA-6", num:6, subject:"ELA", module:"SIZ", teacher:"Pt", title:"Bezpečnostní předpisy, domovní a průmyslové instalace.",
+        outline:["Účinky el. proudu na člověka (prahové hodnoty AC vs. DC, dráha proudu).","Ochrana dle ČSN 33 2000-4-41: základní, při poruše (odpojení, dvojitá izolace, SELV/PELV), doplňková (RCD).","Rozvodné sítě nn: TN-C (PEN), TN-S (N+PE), TN-C-S, TT, IT.","Kvalifikace osob dle zákona 250/2021 Sb. a NV 194/2022 Sb.","Barvy vodičů (L1–L3, N, PE), dimenzování vedení a zóny v koupelně."],
+        keywords:["ČSN 33 2000-4-41","TN-C / TN-S / TN-C-S","NV 194/2022 Sb.","SELV / PELV","Vodič PEN"],
+        formulas:["PEN min. 10 mm² Cu / 16 mm² Al"],
+        tip:"Vodič PEN v síti TN-C se NESMÍ nikdy jistit ani spínat!"
+      },
+      { id:"ELA-7", num:7, subject:"ELA", module:"SIZ", teacher:"Pt", title:"Elektrické sítě a výpočty sítí ( ss, nn, vn, vvn, zvn ).",
+        outline:["Napěťové hladiny dle ČSN: mn (<50V), nn (230/400V), vn (22/35kV), vvn (110kV), zvn (400kV).","Význam vysokého napětí pro přenos (snížení proudu a ztrát ΔP = 3·R·I²).","Topologie sítí: paprskové, okružní, mřížové.","Výpočet úbytku napětí ΔU a ztrát ΔP v ss a 3f vedení.","Kompenzace jalového výkonu (zlepšení účiníku cos φ kondenzátorovou baterií)."],
+        keywords:["Hladiny nn–zvn","Úbytek napětí ΔU","Ztráty ΔP = 3RI²","Kompenzace cos φ","Okružní síť"],
+        formulas:["ΔU_3f = √3·I·l·(R₀cosφ + X₀sinφ)","P = √3·U·I·cosφ"],
+        tip:"Uměj napsat vzorec pro návrh průřezu vodiče S ze zadaného dovoleného úbytku napětí ΔU."
+      },
+      { id:"ELA-8", num:8, subject:"ELA", module:"SIZ", teacher:"Pt", title:"Výroba elektrické energie.",
+        outline:["Tepelné elektrárny (uhelné, paroplynové): parní cyklus, kotel, turbína, kondenzátor.","Jaderné elektrárny: reaktor VVER, primární a sekundární okruh, moderátor, regulační tyče.","Vodní elektrárny: průtočné, akumulační, přečerpávací; turbíny Kaplan, Francis, Pelton.","Obnovitelné zdroje: fotovoltaika (FVE), větrné elektrárny, bioplyn.","Bilance elektrizační soustavy a regulace frekvence 50 Hz."],
+        keywords:["Jaderná VVER","Kaplan / Francis / Pelton","Přečerpávací","Fotovoltaika","Regulace 50 Hz"],
+        formulas:["P_vodní = η · ρ · g · Q · H"],
+        tip:"Přiřaď správně turbíny: Kaplan (malý spád), Francis (střední), Pelton (velký spád)."
+      },
+      { id:"ELA-9", num:9, subject:"ELA", module:"SIZ", teacher:"Pt", title:"Elektrické stanice a energetické sítě.",
+        outline:["Přenosová soustava (ČEPS – 400/220 kV) vs. distribuční soustavy (110/22/0,4 kV).","Rozvodny venkovní vs. zapouzdřené GIS (SF₆), trafostanice 22/0,4 kV.","Přípojnicové systémy: jednoduché, dvojité, s pomocnou přípojnicí.","Provozování uzlu sítě: přímo uzemněný (vvn/zvn), izolovaný, zhášecí tlumivka (Petersenova – 22 kV).","Smart Grids, dispečink a dálkové ovládání HDO."],
+        keywords:["ČEPS vs. distribuce","Trafostanice","Petersenova tlumivka","GIS rozvodna","Smart Grids"],
+        formulas:["I_L = I_C (kompenzace zemního proudu)"],
+        tip:"Vysvětli funkci Petersenovy zhášecí tlumivky v sítích 22 kV při jednopólovém zemním spojení."
+      },
+      { id:"ELA-10", num:10, subject:"ELA", module:"SIZ", teacher:"Pt", title:"Světelná a tepelná technika.",
+        outline:["Fotometrické veličiny: tok Φ [lm], svítivost I [cd], osvětlenost E [lx], jas L [cd/m²].","Zdroje světla: žárovky, výbojky, LED (CRI/Ra, chromatičnost Tc [K], měrný výkon lm/W).","Přenos tepla: vedení (kondukce), proudění (konvekce), sálání (radiace).","Odporový ohřev (Joulovo teplo Q = R·I²·t), přímotopy, akumulační ohřev.","Indukční ohřev (vířivé proudy), dielektrický ohřev, tepelná čerpadla (COP)."],
+        keywords:["Osvětlenost [lx]","LED (CRI, K)","Joulovo teplo","Indukční ohřev","Tepelné čerpadlo (COP)"],
+        formulas:["E = Φ / S = I / r²","Q = R · I² · t"],
+        tip:"Zmiň význam indexu podání barev Ra (CRI) a topného faktoru COP u tepelných čerpadel."
+      },
+
+      // ELA 11-16: ELT (Pt: 11-13, 16; Jc: 14-15)
+      { id:"ELA-11", num:11, subject:"ELA", module:"ELT", teacher:"Pt", title:"Pasivní elektronické součástky a jejich vlastnosti.",
+        outline:["Rezistory: odpor R, zatížení W, řady E12/E24, barevné a SMD značení.","Nelineární rezistory: termistory NTC/PTC, varistory VDR, fotorezistory LDR.","Kondenzátory: kapacita C, dielektrikum, ESR, keramické/fóliové/elektrolytické (polarita!).","Cívky a tlumivky: indukčnost L, jádra (ferit, železo, vzduch), jakost Q.","Chování R, L, C ve střídavém obvodu (reaktance XL, XC, fázový posun ±90°)."],
+        keywords:["Řady E12/E24","NTC/PTC/Varistor","ESR kondenzátoru","Reaktance XL/XC","Feritové jádro"],
+        formulas:["X_L = 2πfL","X_C = 1 / (2πfC)"],
+        tip:"Zmiň parametr ESR u elektrolytických kondenzátorů a jeho vliv na životnost spínaných zdrojů."
+      },
+      { id:"ELA-12", num:12, subject:"ELA", module:"ELT", teacher:"Pt", title:"Polovodičové diody - princip, druhy, vlastnosti.",
+        outline:["Vlastní a příměsová vodivost polovodičů (N – donory, P – akceptory).","PN přechod: hradlová vrstva, propustný (Si ~0,7 V) a závěrný směr.","VA charakteristika diody: prahové napětí, dynamický odpor, lavinový a Zenerův průraz.","Druhy diod: usměrňovací, spínací, Zenerova (stabilizace), Schottkyho (rychlá, ~0,3 V).","Speciální diody: varikap (kapacitní), LED, fotodioda, laserová dioda."],
+        keywords:["PN přechod","VA charakteristika","Zenerova dioda","Schottkyho dioda","Varikap & LED"],
+        formulas:["U_F(Si) ≈ 0,7 V, U_F(Schottky) ≈ 0,3 V"],
+        tip:"Nakresli kompletní VA charakteristiku Si diody včetně oblasti průrazu ve 3. kvadrantu."
+      },
+      { id:"ELA-13", num:13, subject:"ELA", module:"ELT", teacher:"Pt", title:"Bipolární a unipolární tranzistory, další polovodičové součástky - princip, provedení, vlastnosti.",
+        outline:["Bipolární tranzistor (BJT NPN/PNP): proudové řízení I_C = β · I_B, oblasti (závěrná, aktivní, saturace).","Zapojení BJT: společný emitor (SE), báze (SB), kolektor (SC – sledovač).","Unipolární tranzistory (JFET, MOSFET): napěťové řízení U_GS, obrovský vstupní odpor.","Čtyřvrstvé a výkonové součástky: tyristor, triak, diak, IGBT.","Optoelektronické prvky: fototranzistor, optočlen (galvanické oddělení)."],
+        keywords:["BJT (NPN/PNP)","Činitel β (h21E)","MOSFET (U_GS)","IGBT","Optočlen"],
+        formulas:["I_C = β · I_B","I_E = I_B + I_C"],
+        tip:"Zdůrazni hlavní rozdíl: BJT je řízen proudem do báze, MOSFET napětím na izolovaném hradle."
+      },
+      { id:"ELA-14", num:14, subject:"ELA", module:"ELT", teacher:"Jc", title:"Usměrňovače, filtry a stabilizátory.",
+        outline:["Blokové schéma lineárního zdroje: trafo → usměrňovač → filtr → stabilizátor.","1f usměrňovače: jednocestný (1D), dvoucestný se středem (2D), Graetzův můstek (4D).","3f usměrňovače: uzlový M3 a můstkový B6 (6D, malé zvlnění).","Vyhlazovací filtry: kapacitní (nabití na U_max = √2·U_ef), RC/LC filtry.","Stabilizátory: Zenerova dioda, lineární (78xx, LM317) vs. spínané (vysoká účinnost)."],
+        keywords:["Graetzův můstek","U_max = √2·U_ef","Zvlnění","78xx / LM317","Lineární vs. spínaný"],
+        formulas:["U_C ≈ √2 · U_ef - 1,4 V (Graetz)"],
+        tip:"Prohlédni si průběhy jednocestného, Graetzova a vyhlazeného usměrňovače v naší Laboratoři!"
+      },
+      { id:"ELA-15", num:15, subject:"ELA", module:"ELT", teacher:"Jc", title:"Zesilovače.",
+        outline:["Parametry: zesílení (v dB), vstupní/výstupní impedance, šířka pásma (-3 dB), zkreslení.","Nastavení pracovního bodu tranzistoru a teplotní stabilizace (R_E).","Třídy výkonových zesilovačů: A, B, AB (audio), C (VF), D (spínaný PWM).","Zpětná vazba: záporná (stabilita, menší zkreslení) vs. kladná (oscilátory).","Operační zesilovač (OZ): invertující, neinvertující, sledovač, sčítačka, komparátor."],
+        keywords:["Zesílení [dB]","Třídy A/B/AB/D","Záporná ZV","Operační zesilovač","Invertující OZ"],
+        formulas:["A_inv = -R₂/R₁","A_neinv = 1 + R₂/R₁","G[dB] = 20·log(U₂/U₁)"],
+        tip:"Nakresli schéma invertujícího i neinvertujícího OZ a napiš přesné vzorce pro jejich zesílení."
+      },
+      { id:"ELA-16", num:16, subject:"ELA", module:"ELT", teacher:"Pt", title:"Radiový přenos, rozhlasová technika, oscilátory.",
+        outline:["Harmonické oscilátory: Barkhausenova podmínka, LC (Hartley, Colpitts), RC (Wien), krystalové.","Neharmonické oscilátory: astabilní klopný obvod, časovač NE555.","Rádiový přenos: elektromagnetické vlny, pásma (KV, VKV, UHF), půlvlnný dipól.","Modulace: analogové (AM, FM, PM) a digitální (ASK, FSK, PSK, QAM).","Superhet přijímač (směšovač, oscilátor, mezifrekvence 10,7 MHz) a digitální rozhlas DAB+."],
+        keywords:["Barkhausenova podmínka","Colpitts / Krystal","AM vs. FM","Superhet","DAB+"],
+        formulas:["f₀ = 1 / (2π·√(LC))","|A·β| ≥ 1, φ = 0°/360°"],
+        tip:"Přesně formuluj obě části Barkhausenovy podmínky oscilací (amplitudovou a fázovou)."
+      },
+
+      // ELA 17-19: CIT (Jc)
+      { id:"ELA-17", num:17, subject:"ELA", module:"CIT", teacher:"Jc", title:"Číselné soustavy a kódy.",
+        outline:["Poziční soustavy: DEC (10), BIN (2), OCT (8), HEX (16) a rychlé převody (BIN↔HEX po 4 bitech).","Záporná čísla: přímý kód, jedničkový a dvojkový doplněk (odčítání sčítáním).","Reálná čísla s pohyblivou čárkou (IEEE 754: znaménko, exponent, mantisa).","Kódy: BCD (8421), Grayův kód (změna jen 1 bitu – enkodéry), ASCII, UTF-8.","Zabezpečovací kódy: paritní bit a kontrolní součet CRC."],
+        keywords:["DEC/BIN/OCT/HEX","Dvojkový doplněk","BCD 8421","Grayův kód","Parita & CRC"],
+        formulas:["2's comp = invert(x) + 1"],
+        tip:"Vysvětli, proč se v enkodérech používá Grayův kód (při přechodu se mění vždy jen 1 bit)."
+      },
+      { id:"ELA-18", num:18, subject:"ELA", module:"CIT", teacher:"Jc", title:"Kombinační logické obvody a jejich použití.",
+        outline:["Definice: výstup závisí jen na okamžité kombinaci vstupů (bez paměti).","Hradla: AND, OR, NOT, NAND, NOR, XOR, XNOR; úplné soubory NAND/NOR.","Booleova algebra, De Morganovy zákony a minimalizace Karnaughovou mapou.","Sčítačky (poloviční, úplná), komparátor, kodér a dekodér (BCD na 7-segment).","Multiplexor (MUX) a demultiplexor (DEMUX)."],
+        keywords:["NAND / NOR / XOR","De Morganovy zákony","Karnaughova mapa","Multiplexor","Dekodér"],
+        formulas:["!(A·B) = !A + !B","!(A+B) = !A · !B"],
+        tip:"Vyzkoušej si náš interaktivní Tester logických hradel v Laboratoři a napiš De Morganovy zákony."
+      },
+      { id:"ELA-19", num:19, subject:"ELA", module:"CIT", teacher:"Jc", title:"Sekvenční logické obvody a jejich použití.",
+        outline:["Definice: výstup závisí na vstupech i na předchozím vnitřním stavu (paměť).","Asynchronní vs. synchronní obvody (hodinový signál CLK, hladina vs. hrana).","Klopné obvody (Flip-Flop): RS, D (registr), T (dělička 2×), JK (univerzální).","Registry: paralelní a posuvné (SISO, SIPO, PISO, PIPO).","Čítače: asynchronní a synchronní (nahoru, dolů, modulo N)."],
+        keywords:["RS / D / T / JK","Signál CLK","Posuvný registr","Synchronní čítač","Dělička kmitočtu"],
+        formulas:["f_out = f_in / 2ⁿ (n klopných obvodů T)"],
+        tip:"Rozliš hladinové řízení (Latch) od hranového řízení (Flip-Flop) na náběžnou/sestupnou hranu CLK."
+      },
+
+      // ELA 20-25: EMD (Pt)
+      { id:"ELA-20", num:20, subject:"ELA", module:"EMD", teacher:"Pt", title:"Mechanické měřicí přístroje.",
+        outline:["Analogové (ručkové) přístroje: třídy přesnosti (0,1–5), značky na stupnici.","Magnetoelektrický (Deprezův): pevný magnet + otočná cívka, jen DC, lineární stupnice.","Magnetoelektrický s usměrňovačem pro AC měření.","Feromagnetický: pevná cívka + plíšek, měří DC i AC (efektivní hodnotu), kvadratická stupnice.","Elektrodynamický (wattmetry) a indukční přístroj (elektroměry)."],
+        keywords:["Magnetoelektrický","Feromagnetický","Elektrodynamický","Třída přesnosti","Značky na stupnici"],
+        formulas:["ΔX_max = (Tř. přesnosti · Rozsah) / 100"],
+        tip:"Porovnej magnetoelektrický (jen DC, lineární) vs. feromagnetický (AC/DC efektivní, kvadratická)."
+      },
+      { id:"ELA-21", num:21, subject:"ELA", module:"EMD", teacher:"Pt", title:"Měřicí metody a chyby při měření.",
+        outline:["Metody: přímá výchylková, srovnávací (můstková – Wheatstoneův můstek), substituční.","Měření výkonu ve 3f síti: Aronovo zapojení dvou wattmetrů a 3 wattmetry.","Chyby měření: hrubé, systematické (přístroj, metoda – spotřeba měřidla) a náhodné.","Absolutní chyba ΔX, relativní chyba δ [%].","Rozšiřování rozsahů: bočník pro ampérmetr a předřadník pro voltmetr."],
+        keywords:["Chyba metody","Absolutní & relativní chyba","Bočník & předřadník","Aronovo zapojení","Wheatstoneův můstek"],
+        formulas:["R_b = R_i / (n - 1)","R_p = R_v · (n - 1)","δ = (ΔX / X_s) · 100 %"],
+        tip:"Zapiš vzorce pro bočník a předřadník a nakresli Aronovo zapojení dvou wattmetrů."
+      },
+      { id:"ELA-22", num:22, subject:"ELA", module:"EMD", teacher:"Pt", title:"Měření vlastností pasivních a polovodičových součástek.",
+        outline:["Měření R: Ohmova metoda (A před V pro velké R, A za V pro malé R), 4-vodičové (Kelvinovo) měření.","Měření izolačních odporů (megaohmmetr 500/1000 V) a zemních odporů.","Měření C a L: RLC můstky, rezonanční metoda, ztrátový činitel tg δ.","Měření diod: propustný/závěrný směr multimetrem, VA charakteristika, Zenerovo napětí.","Měření tranzistorů: určení typu (NPN/PNP) a vývodů B/C/E, měření β a U_GS(th)."],
+        keywords:["Ohmova metoda","Kelvinovo 4-vodičové","Megaohmmetr","tg δ","Měření β"],
+        formulas:["R = U / I","tg δ = ESR / X_C"],
+        tip:"Nakresli obě varianty Ohmovy metody a zdůvodni je pomocí vnitřního odporu voltmetru a ampérmetru."
+      },
+      { id:"ELA-23", num:23, subject:"ELA", module:"EMD", teacher:"Pt", title:"Zdroje napájení a měřicích signálů.",
+        outline:["Laboratorní DC zdroje: režim konstantního napětí (CV) a konstantního proudu (CC).","Symetrické zdroje (±15 V pro OZ) a 4-vodičové snímání napětí (Sense).","Generátory funkcí: sinus, obdélník (TTL), trojúhelník; frekvence, amplituda, DC offset.","Arbitrární generátory (AWG) a přímá digitální syntéza (DDS).","VF generátory (AM/FM) a impulzní generátory (střída duty cycle)."],
+        keywords:["Režim CV a CC","Generátor funkcí","DC Offset","DDS / AWG","Impedance 50 Ω"],
+        formulas:["Střída D = t_imp / T · 100 %"],
+        tip:"Vysvětli rozdíl mezi režimem CV a CC (proudová pojistka při oživování nového zapojení)."
+      },
+      { id:"ELA-24", num:24, subject:"ELA", module:"EMD", teacher:"Pt", title:"Osciloskop jako měřicí přístroj.",
+        outline:["Zobrazení průběhu u(t), měření U, T, f a fázového posunu (Lissajousovy obrazce X-Y).","Analogový (CRT) vs. digitální paměťový osciloskop (DSO).","Blokové schéma DSO: dělič, vazba AC/DC/GND, A/D převodník, paměť, DSP, displej.","Parametry DSO: šířka pásma (-3 dB), vzorkování (GSa/s), hloubka paměti, rozlišení.","Trigger (spouštění – hrana, Auto/Normal/Single) a kompenzace sondy 10:1."],
+        keywords:["DSO blokové schéma","Vazba AC/DC/GND","Trigger","Sonda 10:1","Lissajousovy obrazce"],
+        formulas:["f = 1 / T","Z_vstup = 1 MΩ || ~15 pF"],
+        tip:"Vysvětli kompenzaci sondy 10:1 pomocí kalibračního obdélníku 1 kHz a vazbu AC (odstraní DC složku)."
+      },
+      { id:"ELA-25", num:25, subject:"ELA", module:"EMD", teacher:"Pt", title:"Elektronické měřicí přístroje.",
+        outline:["Digitální multimetr (DMM): vstupní dělič, převodník True RMS, A/D dvojí integrace.","True RMS – proč je nutný pro neharmonické a spínané signály.","Rozlišení DMM (3½ / 4½ digitu, counts) a vyjádření přesnosti ±(% + digity).","Elektronické čítače: přímé měření frekvence vs. měření periody.","Klešťové ampérmetry (Hallova sonda), logické a spektrální analyzátory (FFT)."],
+        keywords:["True RMS","A/D dvojí integrace","3½ / 4½ digitu","Hallova sonda","FFT analyzátor"],
+        formulas:["U_RMS = √(1/T ∫ u²(t) dt)"],
+        tip:"Zdůrazni, proč běžný multimetr bez True RMS měří špatně za frekvenčním měničem."
+      }
+    ];
+
+    const PRACTICAL_TASKS = [
+      { num:1, teacher:"Pt (Ing. Ptáček)", tag:"SIZ • CIT • ELT", title:"Výpočtová úloha – SIZ, CIT, ELT",
+        steps:["Výpočet 3f sítě, výkonů (P, Q, S, cos φ) a úbytku napětí ΔU","Převody číselných soustav (DEC/BIN/HEX) a Karnaughova mapa","Výpočet parametrů transformátoru nebo asynchronního motoru","Výpočet obvodu elektroniky (OZ, tranzistor nebo usměrňovač)"] },
+      { num:2, teacher:"Ja (Ing. Jakubec)", tag:"PLC Teco • CIT", title:"Úloha z číslicové techniky (PLC Teco)",
+        steps:["Vytvoření projektu v prostředí Mosaic a konfigurace HW PLC Teco","Implementace kombinační a sekvenční logiky (LD / FBD / ST)","Namapování fyzických vstupů DI a výstupů DO na panelu","Otestování hranových detekcí (R_TRIG/F_TRIG) a všech stavů"] },
+      { num:3, teacher:"Vt (Ing. Vintera)", tag:"PLC • Řídicí technika", title:"Úloha z řídicí techniky (PLC)",
+        steps:["Návrh krokového řízení (automatický / ruční režim, STOP / RESET)","Implementace časovačů (TON, TOF, TP) a čítačů (CTU)","Zpracování signálů ze senzorů a bezpečnostní blokování","Kompletní odladění chodu linky / procesu bez chyb"] },
+      { num:4, teacher:"Pt (Ing. Ptáček)", tag:"Elektronika • EZS", title:"Úloha z elektroniky (instalace a nastavení EZS)",
+        steps:["Zapojení ústředny EZS, klávesnice, sirény a záložního akumulátoru","Zapojení detektorů (PIR, magnet) s dvojitým vyvážením (EOL rezistory)","Konfigurace zón (zpožděná, okamžitá, 24h tamper) a uživatelských kódů","Funkční zkouška zastřežení, poplachu a sabotáže (tamperu)"] },
+      { num:5, teacher:"Do (Odborný výcvik)", tag:"Silnoproud • Instalace", title:"Bytová a průmyslová instalace",
+        steps:["Osazení rozváděče (jističe, proudový chránič RCD, stykače)","Prodrátování obvodů dle schématu se správným barevným značením","Kontrola dotažení svorek, dutinek a spojitosti ochranného vodiče PE","Revizní kontrola a funkční zkouška pod dohledem učitele"] },
+      { num:6, teacher:"Da (Měření)", tag:"EMD • Laboratoř", title:"Úloha z elektrických měření",
+        steps:["Zapojení měřicího obvodu a správná volba rozsahů multimetrů","Nastavení zdroje (CV/CC), generátoru funkcí a kalibrace sondy osciloskopu","Zápis naměřených hodnot do tabulky a výpočet chyb měření","Vykreslení charakteristiky a sepsání technického závěru"] }
+    ];
+
+    const FLASHCARDS = [
+      { cat:"ATS", badge:"ATS • AES", q:"Jaký je zásadní rozdíl mezi řízením a regulací?", a:"Řízení je otevřený řetězec bez zpětné vazby (nekompenzuje poruchy). Regulace má uzavřenou zpětnou vazbu a zasahuje podle regulační odchylky e(t) = w - y." },
+      { cat:"ATS", badge:"ATS • AES", q:"Proč je proudová smyčka 4–20 mA lepší než 0–10 V?", a:"Netrpí úbytkem napětí na dlouhém kabelu, je odolnější vůči rušení a 'živá nula' 4 mA umožňuje okamžitě detekovat přerušený vodič (0 mA)." },
+      { cat:"ATS", badge:"ATS • AES", q:"Vyjmenuj 3 hlavní bloky frekvenčního měniče.", a:"1. Usměrňovač (3f AC → DC), 2. Stejnosměrný meziobvod s kondenzátory, 3. IGBT střídač řízený PWM modulací." },
+      { cat:"ATS", badge:"ATS • TPS", q:"Vyjmenuj všech 7 vrstev modelu ISO/OSI odspodu nahoru.", a:"1. Fyzická, 2. Linková, 3. Síťová, 4. Transportní, 5. Relační, 6. Prezentační, 7. Aplikační." },
+      { cat:"ATS", badge:"ATS • TPS", q:"Jaké jsou privátní rozsahy IPv4 dle RFC 1918?", a:"10.0.0.0/8 (třída A), 172.16.0.0/12 (třída B), 192.168.0.0/16 (třída C)." },
+      { cat:"ATS", badge:"ATS • TPS", q:"Co znamená zkratka DORA u protokolu DHCP?", a:"Discover (hledání serveru), Offer (nabídka IP), Request (žádost o IP), Acknowledge (potvrzení přidělení)." },
+      { cat:"ATS", badge:"ATS • MPS", q:"Jaký je rozdíl mezi časovači TON, TOF a TP?", a:"TON = zpožděné zapnutí po náběžné hraně; TOF = zpožděné vypnutí po sestupné hraně; TP = vygeneruje impulz pevné délky PT." },
+      { cat:"ATS", badge:"ATS • MPS", q:"Co je to Watchdog timer v PLC?", a:"Hlídací časovač, který sleduje maximální dobu cyklu PLC. Pokud se program zacyklí, Watchdog uvede PLC do bezpečného stavu (STOP)." },
+      { cat:"ELA", badge:"ELA • SIZ", q:"Jaké jsou 4 podmínky paralelního chodu transformátorů?", a:"1. Stejný převod naprázdno, 2. Stejný hodinový úhel, 3. Stejné napětí nakrátko u_k (±10 %), 4. Poměr výkonů max. 1 : 3." },
+      { cat:"ELA", badge:"ELA • SIZ", q:"Jak klesne záběrový proud a moment při rozběhu motoru Y/D?", a:"Oba klesnou na 1/3 (33 %) oproti přímému zapojení do trojúhelníku." },
+      { cat:"ELA", badge:"ELA • SIZ", q:"Proč se sériový stejnosměrný motor nesmí spouštět naprázdno?", a:"Bez zátěže klesne magnetický tok téměř k nule, otáčky nekontrolovatelně rostou a odstředivá síla by zničila rotor." },
+      { cat:"ELA", badge:"ELA • ELT", q:"Jaký je rozdíl mezi Zenerovou a Schottkyho diodou?", a:"Zenerova stabilizuje napětí v závěrném směru (nedestruktivní průraz). Schottkyho má přechod kov-polovodič, malý úbytek (~0,3 V) a je extrémně rychlá." },
+      { cat:"ELA", badge:"ELA • ELT", q:"Jak zní Barkhausenova podmínka oscilací?", a:"Amplitudová: |A·β| ≥ 1 a Fázová: celkový fázový posun smyčky je 0° nebo násobek 360°." },
+      { cat:"ELA", badge:"ELA • CIT", q:"Proč se u optických enkodérů používá Grayův kód?", a:"Při přechodu mezi sousedními hodnotami se mění vždy jen jeden jediný bit, čímž se zamezí přechodovým chybám čtení." },
+      { cat:"ELA", badge:"ELA • EMD", q:"Proč je důležitý multimetr s funkcí True RMS?", a:"Dokáže změřit skutečnou efektivní hodnotu i u zkreslených a neharmonických signálů (např. za frekvenčním měničem nebo stmívačem)." },
+      { cat:"ELA", badge:"ELA • EMD", q:"Magnetoelektrický vs. feromagnetický měřicí přístroj?", a:"Magnetoelektrický měří jen DC (lineární stupnice). Feromagnetický měří DC i AC efektivní hodnotu (kvadratická stupnice, velmi odolný)." }
+    ];
+
+    const QUIZ = [
+      { topic:"ATS • TPS (Ot. 13)", q:"Jaká je maska podsítě pro prefix /26 a kolik má použitelných hostů?", opts:["255.255.255.192 a 62 hostů","255.255.255.224 a 30 hostů","255.255.255.128 a 126 hostů","255.255.255.240 a 14 hostů"], c:0, exp:"/26 = 6 bitů pro hosty → 2⁶ - 2 = 62 hostů, maska končí .192." },
+      { topic:"ELA • SIZ (Ot. 2)", q:"Jaké jsou synchronní otáčky 4-pólového (p = 2) asynchronního motoru při 50 Hz?", opts:["3000 ot./min","1500 ot./min","1000 ot./min","750 ot./min"], c:1, exp:"nₛ = (60 · 50) / 2 = 1500 ot./min." },
+      { topic:"ATS • TPS (Ot. 18)", q:"Jakou vlnovou délku laseru používá Blu-ray disk?", opts:["780 nm","650 nm","405 nm","1310 nm"], c:2, exp:"CD = 780 nm, DVD = 650 nm, Blu-ray = 405 nm (modrofialový laser)." },
+      { topic:"ELA • SIZ (Ot. 6)", q:"Jaký je minimální průřez měděného vodiče PEN v síti TN-C?", opts:["1,5 mm² Cu","2,5 mm² Cu","6 mm² Cu","10 mm² Cu"], c:3, exp:"Dle ČSN musí mít vodič PEN min. 10 mm² Cu nebo 16 mm² Al a nesmí se jistit ani spínat." },
+      { topic:"ATS • MPS (Ot. 22)", q:"Který časovač IEC 61131-3 realizuje zpožděné vypnutí po sestupné hraně?", opts:["TON","TOF","TP","R_TRIG"], c:1, exp:"TOF (Timer Off-Delay) drží výstup sepnutý ještě po dobu PT po poklesu vstupu." },
+      { topic:"ELA • EMD (Ot. 24)", q:"Co udělá vstupní vazba AC na digitálním osciloskopu?", opts:["Připojí vstup na zem","Odfiltruje stejnosměrnou (DC) složku signálu","Vynásobí napětí 10×","Zapne režim X-Y"], c:1, exp:"Vazba AC zařadí sériový kondenzátor, který zablokuje DC složku." },
+      { topic:"ATS • TPS (Ot. 15)", q:"Na jakém TCP portu běží zabezpečený vzdálený terminál SSH?", opts:["Port 21","Port 22","Port 23","Port 443"], c:1, exp:"SSH běží na TCP portu 22 (Telnet je nešifrovaný na portu 23)." },
+      { topic:"ELA • ELT (Ot. 14)", q:"Jaké je přibližné napětí naprázdno na kondenzátoru za Graetzovým můstkem při 12 V AC?", opts:["12,0 V DC","15,6 V DC","8,5 V DC","24,0 V DC"], c:1, exp:"12 · √2 - 1,4 V (úbytek na 2 diodách) ≈ 15,6 V DC." },
+      { topic:"ATS • AES (Ot. 3)", q:"Jaký fyzikální jev využívá termočlánek pro měření teploty?", opts:["Hallův jev","Seebeckův jev","Piezoelektrický jev","Dopplerův jev"], c:1, exp:"Termočlánek vytváří termoelektrické napětí na základě Seebeckova jevu." },
+      { topic:"ELA • CIT (Ot. 17)", q:"Jaká je hexadecimální hodnota desítkového čísla 42?", opts:["2A","2F","32","1A"], c:0, exp:"42 = 2·16 + 10 → 2A v HEX." },
+      { topic:"ATS • TPS (Ot. 11)", q:"Na které vrstvě modelu ISO/OSI pracuje klasický síťový Switch?", opts:["1. Fyzická","2. Linková","3. Síťová","4. Transportní"], c:1, exp:"Switch přepíná rámce podle MAC adres na 2. (linkové) vrstvě." },
+      { topic:"ELA • SIZ (Ot. 8)", q:"Která vodní turbína je určena pro velký spád a malý průtok?", opts:["Kaplanova","Francisova","Peltonova","Bankiho"], c:2, exp:"Peltonova rovnotlaká turbína se používá pro největší spády." },
+      { topic:"ATS • AES (Ot. 5)", q:"Která složka PID regulátoru odstraňuje trvalou regulační odchylku?", opts:["P (proporcionální)","I (integrační)","D (derivační)","Žádná"], c:1, exp:"Integrační složka (I) sčítá odchylku v čase, dokud neklesne na nulu." },
+      { topic:"ELA • ELT (Ot. 15)", q:"Jaké je napěťové zesílení invertujícího operačního zesilovače s R₁ = 10 kΩ a R₂ = 100 kΩ?", opts:["+10","-10","+11","-11"], c:1, exp:"Pro invertující OZ platí A = -R₂ / R₁ = -100 / 10 = -10." },
+      { topic:"ATS • TPS (Ot. 16)", q:"Která topologie UPS má nulovou dobu přepnutí (0 ms) na baterii?", opts:["Off-line","Line-Interactive","On-line (Double Conversion)","Standby"], c:2, exp:"On-line UPS napájí zátěž trvale ze střídače, takže při výpadku nedochází k přepnutí." },
+      { topic:"ELA • EMD (Ot. 21)", q:"Jak zapojíme bočník pro rozšíření proudového rozsahu ampérmetru?", opts:["Sériově k ampérmetru","Paralelně k ampérmetru","Do můstku","Mezi fázi a PE"], c:1, exp:"Bočník se zapojuje paralelně k měřidlu, aby odvedl přebytečný proud." },
+      { topic:"ATS • MPS (Ot. 23)", q:"Jakou barvu má standardně vodič pro +24 V DC u třívodičového průmyslového senzoru?", opts:["Modrá","Černá","Hnědá","Bílá"], c:2, exp:"Hnědá (BN) = +24 V, Modrá (BU) = 0 V, Černá (BK) = spínací výstup NO." },
+      { topic:"ELA • SIZ (Ot. 9)", q:"K čemu slouží Petersenova tlumivka v sítích 22 kV?", opts:["Zvyšuje napětí","Kompenzuje kapacitní zemní proud při zemním spojení","Chrání před bleskem","Měří jalový výkon"], c:1, exp:"Zhášecí tlumivka v uzlu sítě kompenzuje kapacitní proud a zháší zemní oblouk." },
+      { topic:"ATS • TPS (Ot. 19)", q:"Které pole RAID kombinuje zrcadlení a striping (vyžaduje min. 4 disky)?", opts:["RAID 0","RAID 1","RAID 5","RAID 10"], c:3, exp:"RAID 10 (1+0) kombinuje vysoký výkon RAID 0 a bezpečnost zrcadlení RAID 1." },
+      { topic:"ELA • CIT (Ot. 18)", q:"Které logické hradlo má na výstupu 1 pouze tehdy, když se vstupy A a B liší?", opts:["AND","OR","XOR","XNOR"], c:2, exp:"XOR (exkluzivní OR) dává 1 při nerovnosti vstupů (0,1 nebo 1,0)." },
+      { topic:"ATS • AES (Ot. 10)", q:"Jak pozná ústředna EZS s dvojitým vyvážením přestřižení kabelu (tamper)?", opts:["Odpor smyčky klesne na 0 Ω","Odpor smyčky vzroste na nekonečno","Napětí stoupne na 230 V","Odpor zůstane na R1"], c:1, exp:"Při přerušení smyčky vzroste odpor na ∞, což ústředna vyhodnotí jako sabotáž (tamper)." },
+      { topic:"ELA • SIZ (Ot. 4)", q:"Jaká je hlavní funkce proudového chrániče (RCD)?", opts:["Chrání proti zkratu mezi fázemi","Odpojí obvod při vzniku rozdílového (poruchového) proudu k zemi","Kompenzuje účiník","Stabilizuje napětí 230 V"], c:1, exp:"RCD sleduje součet proudů součtovým transformátorem a při úniku proudu (např. přes člověka) obvod vypne." },
+      { topic:"ATS • TPS (Ot. 14)", q:"Který standard IEEE definuje virtuální lokální sítě (VLAN tagování)?", opts:["IEEE 802.3","IEEE 802.11","IEEE 802.1Q","IEEE 802.15"], c:2, exp:"IEEE 802.1Q vkládá 4-bajtovou hlavičku s VLAN ID do ethernetového rámce." },
+      { topic:"ELA • ELT (Ot. 12)", q:"Jaké je typické prahové napětí křemíkové (Si) diody v propustném směru?", opts:["0,2 V","0,7 V","1,8 V","3,3 V"], c:1, exp:"Křemíkový PN přechod má difuzní (prahové) napětí přibližně 0,6–0,7 V." }
+    ];
+
+    // ==================== STATE & STORAGE ====================
+    const STORE_KEY = "maturitaos_pro_s4es_2027";
+    let state = {
+      statuses: {},     // { "ATS-1": "mastered" | "learning" | "none" }
+      notes: {},        // { "ATS-1": "..." }
+      pracSteps: {},    // { "1-0": true, ... }
+      xp: 0,
+      streak: 1,
+      activity: [15, 30, 20, 45, 25, 50, 20]
+    };
+
+    let charts = {};
+    let qFilter = { subject: "ALL", module: "ALL", teacher: "ALL", status: "ALL" };
+    let activeModalId = null;
+
+    // Timers & Simulators state
+    let pomoSec = 25 * 60, pomoInt = null, pomoRun = false;
+    let examTimers = { potitko: { sec: 900, int: null, run: false }, oral: { sec: 900, int: null, run: false } };
+    let drawMode = "ATS", drawnQ = null;
+    let fcList = [...FLASHCARDS], fcIdx = 0, fcFlip = false;
+    let quizIdx = 0, quizAns = false, quizRight = 0, quizTotal = 0, quizStreak = 0;
+
+    // Lab state
+    let scopeWave = "sine", scopePhase = 0, scopeAnimId = null;
+    let logicA = 0, logicB = 0, logicGate = "AND";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      refreshGlobalUI();
+    }
+
+    function addXP(pts, msg = null) {
+      state.xp += pts;
+      state.activity[6] = (state.activity[6] || 0) + pts;
+      saveState();
+      if (msg) showToast(msg, "emerald");
+    }
+
+    function showToast(text, color = "blue") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const styles = color === "emerald"
+        ? "bg-emerald-600 text-white"
+        : color === "amber" ? "bg-amber-500 text-white" : "bg-slate-900 text-white";
+      el.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 ${styles}`;
+      el.textContent = text;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function fireConfetti() {
+      if (typeof confetti === "function") {
+        confetti({ particleCount: 70, spread: 65, origin: { y: 0.6 }, colors: ['#2563EB', '#10B981', '#4F46E5', '#F59E0B'] });
+      }
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      document.querySelectorAll(".view-section").forEach(s => s.classList.add("hidden"));
+      const target = document.getElementById("view-" + tab);
+      if (target) {
+        target.classList.remove("hidden");
+        target.classList.remove("animate-view");
+        void target.offsetWidth;
+        target.classList.add("animate-view");
+      }
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add("bg-blue-50", "text-blue-700");
+          btn.classList.remove("text-slate-600", "hover:bg-slate-50");
+        } else {
+          btn.classList.remove("bg-blue-50", "text-blue-700");
+          btn.classList.add("text-slate-600", "hover:bg-slate-50");
+        }
+      });
+
+      document.querySelectorAll(".mob-nav").forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add("text-blue-600");
+          btn.classList.remove("text-slate-400");
+        } else {
+          btn.classList.remove("text-blue-600");
+          btn.classList.add("text-slate-400");
+        }
+      });
+
+      if (tab === "dashboard") renderDashboard();
+      if (tab === "questions") renderQuestions();
+      if (tab === "practical") renderPractical();
+      if (tab === "lab") {
+        startScopeLoop();
+        drawPID();
+        renderLogicGate();
+        calculateIP();
+        convertBase("dec");
+        calculateRLC();
+      }
+    }
+
+    // ==================== DASHBOARD & CHART.JS ====================
+    function renderDashboard() {
+      // Countdown to May 17, 2027
+      const days = Math.max(0, Math.ceil((new Date("2027-05-17T08:00:00") - new Date()) / 86400000));
+      document.getElementById("countdown-days").textContent = days;
+
+      const mastered = QUESTIONS.filter(q => state.statuses[q.id] === "mastered").length;
+      const learning = QUESTIONS.filter(q => state.statuses[q.id] === "learning").length;
+      const none = 50 - mastered - learning;
+
+      const atsM = QUESTIONS.filter(q => q.subject === "ATS" && state.statuses[q.id] === "mastered").length;
+      const elaM = QUESTIONS.filter(q => q.subject === "ELA" && state.statuses[q.id] === "mastered").length;
+
+      let pracDone = 0;
+      PRACTICAL_TASKS.forEach(t => {
+        if (t.steps.every((_, idx) => state.pracSteps[`${t.num}-${idx}`])) pracDone++;
+      });
+
+      const totalPct = Math.round(((mastered + learning * 0.4) / 50) * 100);
+      document.getElementById("kpi-total").textContent = totalPct + "%";
+      document.getElementById("kpi-total-sub").textContent = `${mastered}/50 na 1`;
+      document.getElementById("kpi-total-bar").style.width = totalPct + "%";
+
+      const atsPct = Math.round((atsM / 25) * 100);
+      document.getElementById("kpi-ats").textContent = atsPct + "%";
+      document.getElementById("kpi-ats-sub").textContent = `${atsM}/25 na 1`;
+      document.getElementById("kpi-ats-bar").style.width = atsPct + "%";
+
+      const elaPct = Math.round((elaM / 25) * 100);
+      document.getElementById("kpi-ela").textContent = elaPct + "%";
+      document.getElementById("kpi-ela-sub").textContent = `${elaM}/25 na 1`;
+      document.getElementById("kpi-ela-bar").style.width = elaPct + "%";
+
+      const pracPct = Math.round((pracDone / 6) * 100);
+      document.getElementById("kpi-prac").textContent = pracPct + "%";
+      document.getElementById("kpi-prac-sub").textContent = `${pracDone}/6 hotovo`;
+      document.getElementById("kpi-prac-bar").style.width = pracPct + "%";
+
+      // 1. Radar Chart (8 Modules)
+      const radarData = MODULES_ORDER.map(mod => {
+        const qs = QUESTIONS.filter(q => q.module === mod);
+        const score = qs.reduce((acc, q) => acc + (state.statuses[q.id] === "mastered" ? 1 : state.statuses[q.id] === "learning" ? 0.4 : 0), 0);
+        return Math.round((score / qs.length) * 100);
+      });
+
+      if (charts.radar) charts.radar.destroy();
+      charts.radar = new Chart(document.getElementById("chart-radar"), {
+        type: "radar",
+        data: {
+          labels: MODULES_ORDER,
+          datasets: [{
+            label: "Připravenost (%)",
+            data: radarData,
+            backgroundColor: "rgba(37, 99, 235, 0.16)",
+            borderColor: "#2563EB",
+            pointBackgroundColor: "#2563EB",
+            pointBorderColor: "#FFFFFF",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, backdropColor: "transparent", font: { size: 10 } }, grid: { color: "#E2E8F0" } } },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // 2. Doughnut Chart
+      if (charts.doughnut) charts.doughnut.destroy();
+      charts.doughnut = new Chart(document.getElementById("chart-doughnut"), {
+        type: "doughnut",
+        data: {
+          labels: ["Umím na 1", "Učím se", "Nezačato"],
+          datasets: [{
+            data: [mastered, learning, none],
+            backgroundColor: ["#10B981", "#F59E0B", "#E2E8F0"],
+            borderWidth: 0,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "68%",
+          plugins: { legend: { position: "bottom", labels: { usePointStyle: true, padding: 16, font: { family: "Inter", size: 12, weight: "600" } } } }
+        }
+      });
+
+      // 3. Teachers Bar Chart
+      const teacherStats = ["Pt", "Jc", "Vt"].map(t => {
+        const qs = QUESTIONS.filter(q => q.teacher === t);
+        const m = qs.filter(q => state.statuses[q.id] === "mastered").length;
+        const l = qs.filter(q => state.statuses[q.id] === "learning").length;
+        return { m, l, rem: qs.length - m - l };
+      });
+
+      if (charts.teachers) charts.teachers.destroy();
+      charts.teachers = new Chart(document.getElementById("chart-teachers"), {
+        type: "bar",
+        data: {
+          labels: ["Ing. Ptáček (30)", "Ing. Jakubec (15)", "Ing. Vintera (5)"],
+          datasets: [
+            { label: "Umím na 1", data: teacherStats.map(s => s.m), backgroundColor: "#10B981", borderRadius: 6 },
+            { label: "Učím se", data: teacherStats.map(s => s.l), backgroundColor: "#F59E0B", borderRadius: 6 },
+            { label: "Zbývá", data: teacherStats.map(s => s.rem), backgroundColor: "#E2E8F0", borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: { color: "#F1F5F9" } } },
+          plugins: { legend: { position: "bottom", labels: { usePointStyle: true, font: { size: 11 } } } }
+        }
+      });
+
+      // 4. Weekly Activity Area Chart
+      if (charts.activity) charts.activity.destroy();
+      charts.activity = new Chart(document.getElementById("chart-activity"), {
+        type: "line",
+        data: {
+          labels: ["Po", "Út", "St", "Čt", "Pá", "So", "Dnes"],
+          datasets: [{
+            label: "Získané XP",
+            data: state.activity,
+            fill: true,
+            backgroundColor: "rgba(79, 70, 229, 0.12)",
+            borderColor: "#4F46E5",
+            tension: 0.35,
+            pointBackgroundColor: "#4F46E5",
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: "#F1F5F9" } } },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // Recommended panel
+      const recs = QUESTIONS.filter(q => state.statuses[q.id] !== "mastered").slice(0, 4);
+      const recEl = document.getElementById("recommended-grid");
+      recEl.innerHTML = recs.length === 0
+        ? `<div class="col-span-full p-4 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-bold">🎉 Fantastické! Máš zvládnutých všech 50 maturitních otázek!</div>`
+        : recs.map(q => `
+          <div onclick="openQuestionModal('${q.id}')" class="p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50/60 border border-slate-200/80 hover:border-blue-300 cursor-pointer transition space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold ${q.subject==='ATS'?'bg-blue-100 text-blue-700':'bg-emerald-100 text-emerald-700'}">${q.subject} #${q.num}</span>
+              <span class="text-xs">${state.statuses[q.id]==='learning'?'🟡':'⚪'}</span>
+            </div>
+            <div class="text-xs font-bold text-slate-900 line-clamp-2">${q.title}</div>
+            <div class="text-[11px] text-slate-500">${q.module} • ${q.teacher}</div>
+          </div>
+        `).join("");
+    }
+
+    // ==================== 50 QUESTIONS LIST & MODAL ====================
+    function setQFilter(key, val) {
+      qFilter[key] = val;
+      if (key === "subject") {
+        document.querySelectorAll(".qf-subj").forEach(b => {
+          if (b.dataset.val === val) b.className = "qf-subj px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-subtle";
+          else b.className = "qf-subj px-3 py-1.5 rounded-lg text-slate-600";
+        });
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const search = (document.getElementById("q-search")?.value || "").toLowerCase().trim();
+      const grid = document.getElementById("questions-grid");
+      const list = QUESTIONS.filter(q => {
+        if (qFilter.subject !== "ALL" && q.subject !== qFilter.subject) return false;
+        if (qFilter.module !== "ALL" && q.module !== qFilter.module) return false;
+        if (qFilter.teacher !== "ALL" && q.teacher !== qFilter.teacher) return false;
+        const st = state.statuses[q.id] || "none";
+        if (qFilter.status !== "ALL" && st !== qFilter.status) return false;
+        if (search && !`${q.num} ${q.title} ${q.module} ${q.keywords.join(" ")}`.toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      grid.innerHTML = list.length === 0
+        ? `<div class="col-span-full py-12 text-center text-slate-400 text-sm">Žádná otázka neodpovídá filtru.</div>`
+        : list.map(q => {
+          const st = state.statuses[q.id] || "none";
+          const badge = st === "mastered"
+            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">🟢 Umím na 1</span>`
+            : st === "learning"
+              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">🟡 Učím se</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500">⚪ Nezačato</span>`;
+
+          return `
+            <div onclick="openQuestionModal('${q.id}')" class="bg-white border border-slate-200/80 hover:border-blue-300 rounded-2xl p-5 shadow-subtle hover:shadow-card transition cursor-pointer flex flex-col justify-between gap-3 group">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded font-mono text-xs font-bold ${q.subject==='ATS'?'bg-blue-600 text-white':'bg-emerald-600 text-white'}">${q.subject} ${q.num}</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-bold">${q.module}</span>
+                    <span class="text-xs text-slate-400">(${q.teacher})</span>
+                  </div>
+                  ${badge}
+                </div>
+                <h3 class="font-bold text-slate-900 group-hover:text-blue-600 transition text-sm sm:text-base">${q.title}</h3>
+                <div class="flex flex-wrap gap-1.5">
+                  ${q.keywords.slice(0,3).map(k => `<span class="px-2 py-0.5 rounded bg-slate-50 border border-slate-200/70 text-[11px] text-slate-600">${k}</span>`).join("")}
+                </div>
+              </div>
+              <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="text-slate-400">${state.notes[q.id]?.trim() ? "📝 Vlastní poznámka" : "Osnova & vzorce"}</span>
+                <span class="font-bold text-blue-600">Otevřít →</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+    }
+
+    function openQuestionModal(id) {
+      const q = QUESTIONS.find(x => x.id === id);
+      if (!q) return;
+      activeModalId = id;
+      document.getElementById("m-num").textContent = `#${q.num}`;
+      document.getElementById("m-subj").textContent = q.subject;
+      document.getElementById("m-mod").textContent = q.module;
+      document.getElementById("m-teacher").textContent = TEACHERS[q.teacher];
+      document.getElementById("m-title").textContent = q.title;
+      document.getElementById("m-outline").innerHTML = q.outline.map((o, i) => `
+        <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-blue-50 text-blue-600 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${i+1}</span><span>${o}</span></li>
+      `).join("");
+      document.getElementById("m-keywords").innerHTML = q.keywords.map(k => `<span class="px-2 py-1 rounded-lg bg-white border border-blue-200/70 text-xs font-semibold text-blue-800">${k}</span>`).join("");
+      document.getElementById("m-formulas").innerHTML = q.formulas.map(f => `<div>• ${f}</div>`).join("");
+      document.getElementById("m-tip").textContent = q.tip;
+      document.getElementById("m-notes").value = state.notes[id] || "";
+      updateModalStatusUI();
+      document.getElementById("question-modal").classList.remove("hidden");
+    }
+
+    function closeQuestionModal() {
+      document.getElementById("question-modal").classList.add("hidden");
+      activeModalId = null;
+    }
+
+    function updateModalStatusUI() {
+      const st = state.statuses[activeModalId] || "none";
+      const styles = {
+        none: "bg-slate-200 text-slate-900 border-slate-300",
+        learning: "bg-amber-400 text-slate-900 border-amber-500",
+        mastered: "bg-emerald-600 text-white border-emerald-700"
+      };
+      ["none", "learning", "mastered"].forEach(k => {
+        const b = document.getElementById("ms-" + k);
+        b.className = "px-3 py-1.5 rounded-lg text-xs font-bold border transition " + (st === k ? styles[k] : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50");
+      });
+    }
+
+    function setModalStatus(newSt) {
+      if (!activeModalId) return;
+      const oldSt = state.statuses[activeModalId] || "none";
+      state.statuses[activeModalId] = newSt;
+      updateModalStatusUI();
+      if (newSt === "mastered" && oldSt !== "mastered") {
+        addXP(35, "🎉 Otázka zvládnuta na 1! (+35 XP)");
+        fireConfetti();
+      } else if (newSt === "learning" && oldSt === "none") {
+        addXP(10, "📚 Přidáno do opakování (+10 XP)");
+      } else {
+        saveState();
+      }
+      renderQuestions();
+    }
+
+    function saveModalNote() {
+      if (!activeModalId) return;
+      state.notes[activeModalId] = document.getElementById("m-notes").value;
+      saveState();
+      const el = document.getElementById("m-saved");
+      el.classList.remove("opacity-0");
+      clearTimeout(window._noteT);
+      window._noteT = setTimeout(() => el.classList.add("opacity-0"), 1200);
+    }
+
+    // ==================== ELEKTRO LABORATOŘ (OSCILLOSCOPE, PID, LOGIC, CALCS) ====================
+    function switchLabTool(tool) {
+      document.querySelectorAll(".lab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("lab-" + tool).classList.remove("hidden");
+      document.querySelectorAll(".lab-tab").forEach(b => {
+        if (b.dataset.lab === tool) b.className = "lab-tab px-3 py-2 rounded-lg bg-white text-blue-600 shadow-subtle";
+        else b.className = "lab-tab px-3 py-2 rounded-lg text-slate-600";
+      });
+      if (tool === "scope") startScopeLoop();
+      if (tool === "pid") drawPID();
+      if (tool === "logic") renderLogicGate();
+      if (tool === "calcs") { calculateIP(); convertBase("dec"); calculateRLC(); }
+    }
+
+    // --- 1. OSCILLOSCOPE (60 FPS Canvas) ---
+    function setScopeWave(w) {
+      scopeWave = w;
+      document.querySelectorAll(".scope-wave-btn").forEach(b => {
+        b.className = b.dataset.wave === w
+          ? "scope-wave-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white"
+          : "scope-wave-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700";
+      });
+      updateScopeParams();
+    }
+
+    function updateScopeParams() {
+      const f = parseFloat(document.getElementById("scope-f").value);
+      const a = parseFloat(document.getElementById("scope-a").value);
+      const t = parseFloat(document.getElementById("scope-t").value);
+      document.getElementById("scope-f-val").textContent = `${f} Hz`;
+      document.getElementById("scope-a-val").textContent = `${a.toFixed(1)} V`;
+      document.getElementById("scope-t-val").textContent = `${t.toFixed(1)}×`;
+
+      let rms = a / Math.SQRT2;
+      let info = "U harmonického sinusového signálu platí U_ef = U_max / √2 ≈ 0,707 · U_max.";
+      if (scopeWave === "square") { rms = a; info = "U symetrického obdélníku je efektivní hodnota rovna amplitudě (U_ef = U_max)."; }
+      if (scopeWave === "half") { rms = a / 2; info = "Jednocestný usměrňovač (1 dioda) propouští jen kladnou půlvlnu, U_ef = U_max / 2."; }
+      if (scopeWave === "full") { rms = a / Math.SQRT2; info = "Graetzův můstek (4 diody) překlápí obě půlvlny, frekvence zvlnění je 2·f."; }
+      if (scopeWave === "smoothed") { rms = a * 0.92; info = "Filtrační kondenzátor se nabíjí na U_max a mezi špičkami se pomalu vybíjí do zátěže (malé zvlnění)."; }
+
+      document.getElementById("scope-umax").textContent = `${a.toFixed(1)} V`;
+      document.getElementById("scope-urms").textContent = `${rms.toFixed(2)} V`;
+      document.getElementById("scope-period").textContent = `${(1000 / f).toFixed(1)} ms`;
+      document.getElementById("scope-info").textContent = info;
+    }
+
+    function startScopeLoop() {
+      if (scopeAnimId) cancelAnimationFrame(scopeAnimId);
+      updateScopeParams();
+      function frame() {
+        const canvas = document.getElementById("scope-canvas");
+        if (!canvas || document.getElementById("view-lab").classList.contains("hidden")) {
+          scopeAnimId = requestAnimationFrame(frame);
+          return;
+        }
+        const rect = canvas.getBoundingClientRect();
+        if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+          canvas.width = Math.floor(rect.width);
+          canvas.height = Math.floor(rect.height);
+        }
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        // Draw clean oscilloscope grid
+        ctx.strokeStyle = "#F1F5F9";
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= W; x += W / 10) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 0; y <= H; y += H / 8) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+        // Center X-axis (0 V)
+        ctx.strokeStyle = "#CBD5E1";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+
+        const f = parseFloat(document.getElementById("scope-f").value);
+        const a = parseFloat(document.getElementById("scope-a").value);
+        const tb = parseFloat(document.getElementById("scope-t").value);
+        const scaleY = (H * 0.42) / 24;
+
+        ctx.strokeStyle = "#2563EB";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let x = 0; x < W; x++) {
+          const angle = (x / W) * Math.PI * 2 * (f / 25) * tb + scopePhase;
+          let s = Math.sin(angle);
+          let val = s * a;
+          if (scopeWave === "square") val = s >= 0 ? a : -a;
+          else if (scopeWave === "half") val = s > 0 ? s * a : 0;
+          else if (scopeWave === "full") val = Math.abs(s) * a;
+          else if (scopeWave === "smoothed") {
+            const absS = Math.abs(s);
+            const saw = 1 - ((angle % Math.PI + Math.PI) % Math.PI) / Math.PI * 0.16;
+            val = Math.max(absS, saw) * a;
+          }
+          const y = H / 2 - val * scaleY;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        scopePhase += 0.04;
+        scopeAnimId = requestAnimationFrame(frame);
+      }
+      scopeAnimId = requestAnimationFrame(frame);
+    }
+
+    // --- 2. PID SIMULATOR ---
+    function setPidPreset(kp, ki, kd) {
+      document.getElementById("pid-kp").value = kp;
+      document.getElementById("pid-ki").value = ki;
+      document.getElementById("pid-kd").value = kd;
+      drawPID();
+    }
+
+    function drawPID() {
+      const kp = parseFloat(document.getElementById("pid-kp").value);
+      const ki = parseFloat(document.getElementById("pid-ki").value);
+      const kd = parseFloat(document.getElementById("pid-kd").value);
+      document.getElementById("pid-kp-val").textContent = kp.toFixed(2);
+      document.getElementById("pid-ki-val").textContent = ki.toFixed(2);
+      document.getElementById("pid-kd-val").textContent = kd.toFixed(2);
+
+      const canvas = document.getElementById("pid-canvas");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(300, Math.floor(rect.width));
+      canvas.height = Math.max(220, Math.floor(rect.height));
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Grid
+      ctx.strokeStyle = "#F1F5F9";
+      ctx.lineWidth = 1;
+      for (let i = 1; i < 10; i++) { ctx.beginPath(); ctx.moveTo(W * i / 10, 0); ctx.lineTo(W * i / 10, H); ctx.stroke(); }
+      for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.moveTo(0, H * i / 6); ctx.lineTo(W, H * i / 6); ctx.stroke(); }
+
+      // Setpoint line w = 1.0 (at 40% from top)
+      const yZero = H * 0.88;
+      const yOne = H * 0.35;
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = "#10B981";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, yOne); ctx.lineTo(W, yOne); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Simulate 2nd order plant with PID
+      let y = 0, v = 0, integral = 0, prevE = 1;
+      const dt = 0.02, steps = 400;
+      let maxY = 0;
+
+      ctx.strokeStyle = "#4F46E5";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const e = 1 - y;
+        integral += e * dt;
+        const deriv = (e - prevE) / dt;
+        prevE = e;
+        const u = kp * e + ki * integral + kd * deriv;
+        const acc = u - 1.2 * v - 0.8 * y;
+        v += acc * dt;
+        y += v * dt;
+        if (y > maxY) maxY = y;
+
+        const px = (i / steps) * W;
+        const py = yZero - y * (yZero - yOne);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, Math.max(5, Math.min(H - 5, py)));
+      }
+      ctx.stroke();
+
+      const overshoot = Math.max(0, (maxY - 1) * 100);
+      document.getElementById("pid-overshoot").textContent = `${overshoot.toFixed(1)} %`;
+      document.getElementById("pid-error").textContent = `${Math.abs(1 - y).toFixed(2)}`;
+    }
+
+    // --- 3. LOGIC GATE & PLC TESTER ---
+    const GATES_META = {
+      AND:  { sym: "&",   eq: "Q = A · B",        fn: (a, b) => a & b },
+      OR:   { sym: "≥1",  eq: "Q = A + B",        fn: (a, b) => a | b },
+      NAND: { sym: "&̅",  eq: "Q = !(A · B)",     fn: (a, b) => (a & b) ? 0 : 1 },
+      NOR:  { sym: "≥1̅", eq: "Q = !(A + B)",     fn: (a, b) => (a | b) ? 0 : 1 },
+      XOR:  { sym: "=1",  eq: "Q = A ⊕ B",        fn: (a, b) => a ^ b },
+      XNOR: { sym: "=1̅", eq: "Q = !(A ⊕ B)",     fn: (a, b) => (a ^ b) ? 0 : 1 }
+    };
+
+    function setGate(g) {
+      logicGate = g;
+      document.querySelectorAll(".gate-btn").forEach(b => {
+        b.className = b.dataset.gate === g
+          ? "gate-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white"
+          : "gate-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700";
+      });
+      renderLogicGate();
+    }
+
+    function toggleLogicInput(which) {
+      if (which === "A") logicA = logicA ? 0 : 1;
+      else logicB = logicB ? 0 : 1;
+      renderLogicGate();
+    }
+
+    function renderLogicGate() {
+      const meta = GATES_META[logicGate];
+      const q = meta.fn(logicA, logicB);
+
+      document.getElementById("logic-val-a").textContent = logicA;
+      document.getElementById("logic-val-b").textContent = logicB;
+      document.getElementById("logic-in-a").className = `w-24 py-3 rounded-xl font-mono font-extrabold text-sm border-2 transition flex items-center justify-between px-3.5 ${logicA ? 'bg-blue-50 border-blue-600 text-blue-700' : 'bg-white border-slate-300 text-slate-700'}`;
+      document.getElementById("logic-in-b").className = `w-24 py-3 rounded-xl font-mono font-extrabold text-sm border-2 transition flex items-center justify-between px-3.5 ${logicB ? 'bg-blue-50 border-blue-600 text-blue-700' : 'bg-white border-slate-300 text-slate-700'}`;
+
+      document.getElementById("logic-gate-symbol").textContent = meta.sym;
+      document.getElementById("logic-gate-name").textContent = logicGate;
+      document.getElementById("logic-boolean").textContent = meta.eq;
+
+      const led = document.getElementById("logic-led");
+      led.textContent = q;
+      led.className = q
+        ? "w-16 h-16 rounded-full border-4 border-emerald-400 bg-emerald-500 text-white shadow-lg flex items-center justify-center font-mono text-xl font-extrabold transition-all duration-200"
+        : "w-16 h-16 rounded-full border-4 border-slate-300 bg-slate-200 text-slate-500 flex items-center justify-center font-mono text-xl font-extrabold transition-all duration-200";
+
+      const rows = [[0,0],[0,1],[1,0],[1,1]];
+      document.getElementById("logic-truth-body").innerHTML = rows.map(([a, b]) => {
+        const res = meta.fn(a, b);
+        const active = (a === logicA && b === logicB);
+        return `
+          <tr class="${active ? 'bg-blue-50 font-extrabold text-blue-800' : 'text-slate-600'} border-b border-slate-100">
+            <td class="py-2">${a}</td>
+            <td class="py-2">${b}</td>
+            <td class="py-2 ${res ? 'text-emerald-600 font-bold' : ''}">${res}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // --- 4. CALCULATORS ---
+    function calculateIP() {
+      const ipStr = document.getElementById("calc-ip").value.trim();
+      const cidr = parseInt(document.getElementById("calc-cidr").value, 10);
+      const out = document.getElementById("ip-output");
+      const p = ipStr.split(".").map(Number);
+      if (p.length !== 4 || p.some(x => isNaN(x) || x < 0 || x > 255) || isNaN(cidr) || cidr < 1 || cidr > 32) {
+        out.innerHTML = `<span class="text-rose-600">Zadej platnou IPv4 a masku /1–32.</span>`;
+        return;
+      }
+      let cls = p[0] < 128 ? "A" : p[0] < 192 ? "B" : p[0] < 224 ? "C" : p[0] < 240 ? "D" : "E";
+      const ipInt = ((p[0]<<24)|(p[1]<<16)|(p[2]<<8)|p[3]) >>> 0;
+      const maskInt = (~0 << (32 - cidr)) >>> 0;
+      const netInt = (ipInt & maskInt) >>> 0;
+      const bcastInt = (netInt | (~maskInt >>> 0)) >>> 0;
+      const hosts = cidr >= 31 ? 0 : Math.pow(2, 32 - cidr) - 2;
+      const toIp = n => [(n>>>24)&255, (n>>>16)&255, (n>>>8)&255, n&255].join(".");
+      const bin = p.map(x => x.toString(2).padStart(8,"0")).join(".");
+
+      out.innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-500">Třída:</span><strong class="text-blue-700">${cls}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">Maska:</span><strong>${toIp(maskInt)}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">Síť:</span><strong class="text-emerald-700">${toIp(netInt)}/${cidr}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">Broadcast:</span><strong>${toIp(bcastInt)}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">Hostů:</span><strong class="text-indigo-700">${hosts.toLocaleString("cs-CZ")}</strong></div>
+        <div class="pt-1.5 border-t border-slate-200 text-[10px] text-slate-500 break-all">BIN: ${bin}</div>
+      `;
+    }
+
+    function convertBase(src) {
+      let v = NaN;
+      if (src === "dec") v = parseInt(document.getElementById("conv-dec").value, 10);
+      if (src === "bin") v = parseInt(document.getElementById("conv-bin").value, 2);
+      if (src === "hex") v = parseInt(document.getElementById("conv-hex").value, 16);
+      if (src === "oct") v = parseInt(document.getElementById("conv-oct").value, 8);
+      if (isNaN(v) || v < 0) return;
+      if (src !== "dec") document.getElementById("conv-dec").value = v;
+      if (src !== "bin") document.getElementById("conv-bin").value = v.toString(2);
+      if (src !== "hex") document.getElementById("conv-hex").value = v.toString(16).toUpperCase();
+      if (src !== "oct") document.getElementById("conv-oct").value = v.toString(8);
+      const bcd = v.toString(10).split("").map(d => parseInt(d,10).toString(2).padStart(4,"0")).join(" ");
+      document.getElementById("conv-bcd").textContent = `BCD (8421): ${bcd}`;
+    }
+
+    function calculateRLC() {
+      const f = parseFloat(document.getElementById("rlc-f").value) || 0;
+      const r = parseFloat(document.getElementById("rlc-r").value) || 0;
+      const l = (parseFloat(document.getElementById("rlc-l").value) || 0) * 1e-3;
+      const c = (parseFloat(document.getElementById("rlc-c").value) || 0) * 1e-6;
+      const xl = 2 * Math.PI * f * l;
+      const xc = (f > 0 && c > 0) ? 1 / (2 * Math.PI * f * c) : 0;
+      const z = Math.sqrt(r*r + Math.pow(xl - xc, 2));
+      const phi = Math.atan2(xl - xc, r) * (180 / Math.PI);
+      const f0 = (l > 0 && c > 0) ? 1 / (2 * Math.PI * Math.sqrt(l * c)) : 0;
+      document.getElementById("rlc-output").innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-500">X_L:</span><strong>${xl.toFixed(2)} Ω</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">X_C:</span><strong>${xc.toFixed(2)} Ω</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">Impedance Z:</span><strong class="text-blue-700">${z.toFixed(2)} Ω</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">Fázový posun φ:</span><strong>${phi.toFixed(1)}°</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">Rezonance f₀:</span><strong class="text-emerald-700">${f0.toFixed(1)} Hz</strong></div>
+      `;
+    }
+
+    // ==================== POTÍTKO & LOTTERY ====================
+    function setDrawMode(m) {
+      drawMode = m;
+      document.querySelectorAll(".draw-mode-btn").forEach(b => {
+        b.className = b.dataset.mode === m
+          ? "draw-mode-btn px-3.5 py-2 rounded-lg bg-white text-blue-600 shadow-subtle"
+          : "draw-mode-btn px-3.5 py-2 rounded-lg text-slate-600";
+      });
+    }
+
+    function startLottery() {
+      let pool = drawMode === "WEAK"
+        ? QUESTIONS.filter(q => state.statuses[q.id] !== "mastered")
+        : QUESTIONS.filter(q => q.subject === drawMode);
+      if (pool.length === 0) pool = QUESTIONS;
+
+      document.getElementById("potitko-workspace").classList.remove("hidden");
+      document.getElementById("pot-solution").classList.add("hidden");
+      document.getElementById("pot-scratchpad").value = "";
+
+      let ticks = 0;
+      const btn = document.getElementById("lottery-btn");
+      btn.disabled = true;
+      const iv = setInterval(() => {
+        const r = pool[Math.floor(Math.random() * pool.length)];
+        document.getElementById("pot-num").textContent = `#${r.num}`;
+        document.getElementById("pot-title").textContent = r.title;
+        ticks++;
+        if (ticks >= 14) {
+          clearInterval(iv);
+          drawnQ = pool[Math.floor(Math.random() * pool.length)];
+          document.getElementById("pot-num").textContent = `#${drawnQ.num}`;
+          document.getElementById("pot-subj").textContent = drawnQ.subject;
+          document.getElementById("pot-mod").textContent = drawnQ.module;
+          document.getElementById("pot-teacher").textContent = TEACHERS[drawnQ.teacher];
+          document.getElementById("pot-title").textContent = drawnQ.title;
+          document.getElementById("pot-solution").innerHTML = `
+            <div class="font-bold text-emerald-800 mb-1">✅ Vzorová osnova pro komisi:</div>
+            <ul class="list-disc pl-5 space-y-1">${drawnQ.outline.map(o => `<li>${o}</li>`).join("")}</ul>
+            <div class="mt-2 text-xs font-mono text-indigo-700">Vzorce: ${drawnQ.formulas.join(" | ")}</div>
+          `;
+          resetExamTimers();
+          toggleExamTimer("potitko");
+          btn.disabled = false;
+        }
+      }, 65);
+    }
+
+    function togglePotitkoSolution() {
+      document.getElementById("pot-solution").classList.toggle("hidden");
+    }
+
+    function resetExamTimers() {
+      ["potitko", "oral"].forEach(k => {
+        clearInterval(examTimers[k].int);
+        examTimers[k].run = false;
+        examTimers[k].sec = 900;
+        document.getElementById("timer-" + k).textContent = "15:00";
+        document.getElementById("btn-timer-" + k).textContent = "Start";
+      });
+    }
+
+    function toggleExamTimer(k) {
+      const t = examTimers[k];
+      if (t.run) {
+        clearInterval(t.int);
+        t.run = false;
+        document.getElementById("btn-timer-" + k).textContent = "Pokračovat";
+      } else {
+        t.run = true;
+        document.getElementById("btn-timer-" + k).textContent = "Pauza";
+        t.int = setInterval(() => {
+          if (t.sec > 0) {
+            t.sec--;
+            const m = String(Math.floor(t.sec / 60)).padStart(2, "0");
+            const s = String(t.sec % 60).padStart(2, "0");
+            document.getElementById("timer-" + k).textContent = `${m}:${s}`;
+          } else {
+            clearInterval(t.int);
+            t.run = false;
+            showToast(k === "potitko" ? "⏱ Čas na potítku vypršel!" : "⏱ Čas ústní zkoušky vypršel!", "amber");
+          }
+        }, 1000);
+      }
+    }
+
+    function gradePotitko(grade) {
+      if (!drawnQ) return;
+      if (grade <= 2) {
+        state.statuses[drawnQ.id] = "mastered";
+        addXP(45, `🏆 Známka ${grade}! Otázka uložena jako Umím na 1 (+45 XP)`);
+        fireConfetti();
+      } else {
+        state.statuses[drawnQ.id] = "learning";
+        addXP(15, `📚 Známka ${grade} – označeno k opakování (+15 XP)`);
+      }
+    }
+
+    // ==================== 3D FLASHCARDS & QUIZ ARENA ====================
+    function filterFlashcards() {
+      const val = document.getElementById("fc-filter").value;
+      fcList = val === "ALL" ? [...FLASHCARDS] : FLASHCARDS.filter(c => c.cat === val);
+      fcIdx = 0; fcFlip = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const c = fcList[fcIdx];
+      if (!c) return;
+      const inner = document.getElementById("fc-inner");
+      if (fcFlip) inner.classList.add("rotate-y-180"); else inner.classList.remove("rotate-y-180");
+      document.getElementById("fc-badge").textContent = c.badge;
+      document.getElementById("fc-front").textContent = c.q;
+      document.getElementById("fc-back").textContent = c.a;
+      document.getElementById("fc-counter").textContent = `${fcIdx + 1} / ${fcList.length}`;
+    }
+
+    function flipFlashcard() { fcFlip = !fcFlip; renderFlashcard(); }
+
+    function rateFlashcard(known) {
+      if (known) addXP(10, "✅ Kartička zvládnuta (+10 XP)");
+      fcFlip = false;
+      fcIdx = (fcIdx + 1) % fcList.length;
+      renderFlashcard();
+    }
+
+    function renderQuiz() {
+      quizAns = false;
+      const item = QUIZ[quizIdx % QUIZ.length];
+      document.getElementById("quiz-topic").textContent = item.topic;
+      document.getElementById("quiz-num").textContent = `${(quizIdx % QUIZ.length) + 1} / ${QUIZ.length}`;
+      document.getElementById("quiz-q").textContent = item.q;
+      document.getElementById("quiz-fb").classList.add("hidden");
+      document.getElementById("quiz-opts").innerHTML = item.opts.map((o, i) => `
+        <button onclick="answerQuiz(${i})" id="qo-${i}" class="w-full text-left p-3 rounded-xl bg-white hover:bg-blue-50/60 border border-slate-200 text-xs sm:text-sm font-medium text-slate-800 transition flex items-center gap-3">
+          <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65+i)}</span>
+          <span>${o}</span>
+        </button>
+      `).join("");
+    }
+
+    function answerQuiz(idx) {
+      if (quizAns) return;
+      quizAns = true;
+      const item = QUIZ[quizIdx % QUIZ.length];
+      const ok = idx === item.c;
+      quizTotal++;
+      item.opts.forEach((_, i) => {
+        const b = document.getElementById("qo-" + i);
+        b.disabled = true;
+        if (i === item.c) b.className = "w-full text-left p-3 rounded-xl bg-emerald-50 border-2 border-emerald-500 text-emerald-900 font-bold text-xs sm:text-sm flex items-center gap-3";
+        else if (i === idx && !ok) b.className = "w-full text-left p-3 rounded-xl bg-rose-50 border-2 border-rose-400 text-rose-900 text-xs sm:text-sm flex items-center gap-3";
+      });
+      const fb = document.getElementById("quiz-fb");
+      fb.classList.remove("hidden");
+      if (ok) {
+        quizRight++; quizStreak++;
+        addXP(20);
+        fb.className = "p-3.5 rounded-xl text-xs sm:text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
+        fb.innerHTML = `✅ <strong>Správně! (+20 XP)</strong> ${item.exp}`;
+        if (quizStreak % 5 === 0) fireConfetti();
+      } else {
+        quizStreak = 0;
+        fb.className = "p-3.5 rounded-xl text-xs sm:text-sm font-medium bg-rose-50 text-rose-800 border border-rose-200";
+        fb.innerHTML = `❌ <strong>Špatně.</strong> ${item.exp}`;
+      }
+      document.getElementById("quiz-streak").textContent = `🔥 ${quizStreak}`;
+      document.getElementById("quiz-score").textContent = `${quizRight}/${quizTotal}`;
+    }
+
+    function nextQuiz() { quizIdx++; renderQuiz(); }
+
+    // ==================== PRACTICAL S4E/S ====================
+    function renderPractical() {
+      const grid = document.getElementById("practical-grid");
+      let doneTasks = 0;
+      grid.innerHTML = PRACTICAL_TASKS.map(t => {
+        const checkedCount = t.steps.filter((_, i) => state.pracSteps[`${t.num}-${i}`]).length;
+        const allDone = checkedCount === t.steps.length;
+        if (allDone) doneTasks++;
+        const pct = Math.round((checkedCount / t.steps.length) * 100);
+
+        return `
+          <div class="bg-white border ${allDone ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200/80'} rounded-2xl p-5 shadow-subtle flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white font-mono text-xs font-bold">Úloha #${t.num}</span>
+                <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[11px] font-bold">${t.tag}</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-slate-900">${t.title}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Vedoucí: ${t.teacher}</p>
+              </div>
+              <div class="space-y-2 pt-2 border-t border-slate-100">
+                ${t.steps.map((s, i) => {
+                  const key = `${t.num}-${i}`;
+                  const chk = Boolean(state.pracSteps[key]);
+                  return `
+                    <label class="flex items-start gap-2.5 text-xs cursor-pointer select-none ${chk ? 'text-slate-400 line-through' : 'text-slate-700'}">
+                      <input type="checkbox" ${chk ? 'checked' : ''} onchange="togglePracStep('${key}', ${t.num})" class="mt-0.5 rounded text-blue-600 focus:ring-blue-500">
+                      <span>${s}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-bold mb-1">
+                <span class="${allDone ? 'text-emerald-600' : 'text-slate-500'}">${allDone ? '✅ Splněno' : 'Postup'}</span>
+                <span class="font-mono">${pct}%</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${allDone ? 'bg-emerald-500' : 'bg-blue-600'} transition-all duration-300" style="width:${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("prac-badge").textContent = `${doneTasks} / 6 úloh`;
+    }
+
+    function togglePracStep(key, taskNum) {
+      state.pracSteps[key] = !state.pracSteps[key];
+      const task = PRACTICAL_TASKS.find(t => t.num === taskNum);
+      if (state.pracSteps[key]) {
+        const allDone = task.steps.every((_, i) => state.pracSteps[`${taskNum}-${i}`]);
+        if (allDone) { addXP(50, `🎉 Praktická úloha #${taskNum} splněna! (+50 XP)`); fireConfetti(); }
+        else addXP(10);
+      } else {
+        saveState();
+      }
+      renderPractical();
+    }
+
+    // ==================== POMODORO, CTRL+K, BACKUP ====================
+    function togglePomodoro() {
+      const btn = document.getElementById("pomo-btn");
+      if (pomoRun) {
+        clearInterval(pomoInt); pomoRun = false; btn.textContent = "Start";
+      } else {
+        pomoRun = true; btn.textContent = "Pauza";
+        pomoInt = setInterval(() => {
+          if (pomoSec > 0) {
+            pomoSec--;
+            document.getElementById("pomo-time").textContent = `${String(Math.floor(pomoSec/60)).padStart(2,"0")}:${String(pomoSec%60).padStart(2,"0")}`;
+          } else {
+            clearInterval(pomoInt); pomoRun = false; btn.textContent = "Start";
+            addXP(60, "🍅 Pomodoro dokončeno! (+60 XP)"); fireConfetti();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetPomodoro() {
+      clearInterval(pomoInt); pomoRun = false; pomoSec = 25 * 60;
+      document.getElementById("pomo-btn").textContent = "Start";
+      document.getElementById("pomo-time").textContent = "25:00";
+    }
+
+    function openCommandPalette() {
+      document.getElementById("cmd-modal").classList.remove("hidden");
+      const inp = document.getElementById("cmd-input");
+      inp.value = ""; inp.focus();
+      renderCommandResults();
+    }
+
+    function closeCommandPalette() {
+      document.getElementById("cmd-modal").classList.add("hidden");
+    }
+
+    function renderCommandResults() {
+      const q = (document.getElementById("cmd-input").value || "").toLowerCase().trim();
+      const matches = QUESTIONS.filter(x => `${x.subject} ${x.num} ${x.title} ${x.module} ${x.keywords.join(" ")}`.toLowerCase().includes(q)).slice(0, 8);
+      document.getElementById("cmd-results").innerHTML = matches.map(x => `
+        <button onclick="closeCommandPalette(); openQuestionModal('${x.id}')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center justify-between gap-3 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="px-2 py-0.5 rounded font-mono text-xs font-bold ${x.subject==='ATS'?'bg-blue-100 text-blue-700':'bg-emerald-100 text-emerald-700'} shrink-0">${x.subject} #${x.num}</span>
+            <span class="text-xs sm:text-sm font-semibold text-slate-800 truncate">${x.title}</span>
+          </div>
+          <span class="text-[11px] text-slate-400 shrink-0">${x.module}</span>
+        </button>
+      `).join("") || `<div class="p-4 text-center text-xs text-slate-400">Nic nenalezeno.</div>`;
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "maturitaos-s4es-zaloha.json"; a.click();
+      URL.revokeObjectURL(url);
+      showToast("💾 Záloha JSON stažena!", "blue");
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          state = { ...state, ...JSON.parse(ev.target.result) };
+          saveState();
+          renderDashboard();
+          showToast("✅ Záloha úspěšně obnovena!", "emerald");
+        } catch { showToast("❌ Neplatný JSON soubor.", "amber"); }
+      };
+      reader.readAsText(file);
+    }
+
+    function seedDemoData() {
+      ["ATS-1","ATS-2","ATS-11","ATS-12","ATS-13","ATS-21","ELA-1","ELA-2","ELA-6","ELA-11","ELA-14","ELA-17","ELA-24"].forEach(id => state.statuses[id] = "mastered");
+      ["ATS-3","ATS-5","ATS-15","ATS-22","ELA-4","ELA-12","ELA-18","ELA-20"].forEach(id => state.statuses[id] = "learning");
+      ["1-0","1-1","1-2","1-3","2-0","2-1","2-2","2-3"].forEach(k => state.pracSteps[k] = true);
+      state.xp = 840;
+      state.activity = [45, 70, 55, 110, 85, 130, 95];
+      saveState();
+      renderDashboard();
+      fireConfetti();
+      showToast("✨ Ukázková data načtena!", "emerald");
+    }
+
+    function resetAllData() {
+      state = { statuses: {}, notes: {}, pracSteps: {}, xp: 0, streak: 1, activity: [0,0,0,0,0,0,0] };
+      saveState();
+      renderDashboard();
+      showToast("🗑️ Všechna data byla resetována.", "amber");
+    }
+
+    function refreshGlobalUI() {
+      const lvl = Math.floor(state.xp / 250) + 1;
+      const titles = ["Učeň", "Elektrikář", "Technik", "Inženýr", "Maturitní Mistr"];
+      const title = titles[Math.min(lvl - 1, titles.length - 1)];
+      const pct = Math.round(((state.xp % 250) / 250) * 100);
+      document.getElementById("header-xp").textContent = `${state.xp} XP`;
+      document.getElementById("sidebar-xp").textContent = `${state.xp} XP`;
+      document.getElementById("sidebar-level").textContent = `Level ${lvl} • ${title}`;
+      document.getElementById("sidebar-xp-bar").style.width = `${pct}%`;
+      document.getElementById("header-streak").textContent = `${state.streak} den`;
+    }
+
+    // Keyboard Shortcuts (Ctrl+K, Esc, Space/Arrows for flashcards)
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openCommandPalette();
+      }
+      if (e.key === "Escape") {
+        closeCommandPalette();
+        closeQuestionModal();
+      }
+      if (!document.getElementById("view-practice").classList.contains("hidden") && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+        if (e.code === "Space") { e.preventDefault(); flipFlashcard(); }
+        if (e.key === "ArrowRight") rateFlashcard(true);
+        if (e.key === "ArrowLeft") rateFlashcard(false);
+      }
+    });
+
+    // ==================== INIT ====================
+    window.onload = function () {
+      loadState();
+      lucide.createIcons();
+      refreshGlobalUI();
+      switchTab("dashboard");
+      renderFlashcard();
+      renderQuiz();
+    };
+  </script>
+</body>
+</html>
